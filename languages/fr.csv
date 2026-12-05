@@ -1,0 +1,165 @@
+en,fr,description,file,hash
+Currencies,Devises,,site/modules/Currency/Currency.module.php,dfcfc43722eef1eab1e4a12e50a068b1
+"Configure base currency, exchange rates, spreads, ECB/TCMB synchronization, and rate history.","Configurez la devise de base, les taux de change, les marges, la synchronisation BCE/TCMB et l'historique.",,site/modules/Currency/Currency.module.php,445da5edf83f6ede2488b40777417775
+"Commerce & Finance","Commerce et finance",,site/modules/Currency/Currency.module.php,321286346d62d2614b375bd215dafbf1
+Base,Base,,site/modules/Currency/Currency.module.php,095a1b43effec73955e31e790438de49
+Active,Actif,,site/modules/Currency/Currency.module.php,4d3d769b812b6faa6b76e1a8abaece2d
+"Currencies & Exchange Rates","Devises et taux de change",,site/modules/Currency/Currency.module.php,149c7c187a22c8575686f48bdf73fde4
+"Active base currency, live FX feeds, and snapshot count","Devise de base active, flux en direct et nombre de relevés",,site/modules/Currency/Currency.module.php,6fb374f33cebeff3af8295219c02835a
+"Base Currency","Devise de base",,site/modules/Currency/Currency.module.php,58d5c14f81669ba2d7b24bd6664f7f87
+"Active Currencies","Devises actives",,site/modules/Currency/Currency.module.php,b509a306c85a33e18e588160c561f263
+"History Rows","Lignes d'historique",,site/modules/Currency/Currency.module.php,c2be9735ff0970c1ec8537daf0d1fa45
+"Open Currencies","Ouvrir les devises",,site/modules/Currency/Currency.module.php,0eb29e3811b1d28934226613f4ff4cd5
+"Rate History","Historique des taux",,site/modules/Currency/Currency.module.php,bd686ad2891349fdaf69ed8b98c41656
+Currency,Devise,,site/modules/Currency/Currency.module.php,386c339d37e737a436499d423a77df0c
+Currencies,Devises,,site/modules/Currency/ProcessCurrency.module.php,dfcfc43722eef1eab1e4a12e50a068b1
+"New Currency","Nouvelle devise",,site/modules/Currency/ProcessCurrency.module.php,988ca3746e1c197655e916e519d3abb6
+"Sync Exchange Rates Now","Synchroniser les taux maintenant",,site/modules/Currency/ProcessCurrency.module.php,d23b9283f93bd8df776ec40406e14753
+Syncing...,Synchronisation...,,site/modules/Currency/ProcessCurrency.module.php,b21888f3f83c224b3451901da243d00a
+"Exchange rate synchronization failed.","Échec de la synchronisation des taux de change.",,site/modules/Currency/ProcessCurrency.module.php,5745ce2c62b9b9a3d52ad6b332a883cd
+"Base Currency","Devise de base",,site/modules/Currency/ProcessCurrency.module.php,58d5c14f81669ba2d7b24bd6664f7f87
+"Default anchor ({title})","Référence par défaut ({title})",,site/modules/Currency/ProcessCurrency.module.php,127fd38f301c5c3512bfcc5e59801763
+"Active Currencies","Devises actives",,site/modules/Currency/ProcessCurrency.module.php,b509a306c85a33e18e588160c561f263
+"{total} total configured","{total} configurées au total",,site/modules/Currency/ProcessCurrency.module.php,6a55531412237137a7fe82d668f202ce
+"Active Provider","Fournisseur actif",,site/modules/Currency/ProcessCurrency.module.php,c514c388d16b0b778558b55c5baf6388
+"Scheduled sync enabled","Synchronisation planifiée activée",,site/modules/Currency/ProcessCurrency.module.php,da4e18d04710c9ade96922fa889f164e
+"Manual rate updates","Mises à jour manuelles des taux",,site/modules/Currency/ProcessCurrency.module.php,881da29dbd47e555268a90b767752e4e
+"Last Synchronization","Dernière synchronisation",,site/modules/Currency/ProcessCurrency.module.php,d9a9a7fb311d54ff6f11230c797e6032
+"Never synced","Jamais synchronisé",,site/modules/Currency/ProcessCurrency.module.php,45763fe019217d08c8c9463f0ae7b210
+"{count} history snapshots","{count} relevés historiques",,site/modules/Currency/ProcessCurrency.module.php,87de7250b893301ce56d1d3551b53c99
+"Live Currency Converter","Convertisseur de devises en direct",,site/modules/Currency/ProcessCurrency.module.php,1c753b2255832dccb785543de52c0198
+"Preview exact decimal FX conversion with optional spread and cash increment rounding.","Prévisualisez la conversion décimale exacte avec marge et arrondi optionnels.",,site/modules/Currency/ProcessCurrency.module.php,c88eca5f7d2377eed71789f055a7d3eb
+Amount,Montant,,site/modules/Currency/ProcessCurrency.module.php,b2f40690858b404ed10e62bdf422c704
+From,De,,site/modules/Currency/ProcessCurrency.module.php,5da618e8e4b89c66fe86e32cdafde142
+To,Vers,,site/modules/Currency/ProcessCurrency.module.php,e12167aa0a7698e6ebc92b4ce3909b53
+"Swap Currencies","Inverser les devises",,site/modules/Currency/ProcessCurrency.module.php,962c02a8195f9290d02128c7cc4e9ab1
+"Historical Date (Optional)","Date historique (facultatif)",,site/modules/Currency/ProcessCurrency.module.php,117f996839850db4fbd84bdbe070846f
+"Apply currency spread markup","Appliquer la marge sur devise",,site/modules/Currency/ProcessCurrency.module.php,150ccd066d4d13a8ef93151e4e7c40f4
+"Convert Preview",Convertir,,site/modules/Currency/ProcessCurrency.module.php,7737ff7bc11eafa3bcc20e093a40a650
+Converting...,Conversion...,,site/modules/Currency/ProcessCurrency.module.php,883fdff0392ca87be05e6cf2d1b4e2df
+"Conversion failed.","Échec de la conversion.",,site/modules/Currency/ProcessCurrency.module.php,6f511726c9bd5dcf3478ce1565c67ced
+"Applied Rate: 1 {from} = {rate} {to}","Taux appliqué : 1 {from} = {rate} {to}",,site/modules/Currency/ProcessCurrency.module.php,3c5d37153e1928e6ac2931564b1c47f5
+"Provider: {provider} · Effective: {date}","Fournisseur : {provider} · Date : {date}",,site/modules/Currency/ProcessCurrency.module.php,c2afb7d0f9dadbeb008cb115313ce887
+"Spread Applied","Marge appliquée",,site/modules/Currency/ProcessCurrency.module.php,cc7ad6d8a8885ead820945cfd5d51336
+Mid-Market,"Taux moyen",,site/modules/Currency/ProcessCurrency.module.php,af0c49635f84a709ca375e28363ae0e6
+"No currencies configured yet.","Aucune devise configurée pour le moment.",,site/modules/Currency/ProcessCurrency.module.php,8b8985fb121f1d31d879b76b07ad43e2
+Code,Code,,site/modules/Currency/ProcessCurrency.module.php,ca0dbad92a874b2f69b549293387925e
+Currency,Devise,,site/modules/Currency/ProcessCurrency.module.php,386c339d37e737a436499d423a77df0c
+"Exchange Rate","Taux de change",,site/modules/Currency/ProcessCurrency.module.php,a30223a3070685abab6c21b3923ad3ef
+Source,Source,,site/modules/Currency/ProcessCurrency.module.php,f31bbdd1b3e85bccd652680e16935819
+Base,Base,,site/modules/Currency/ProcessCurrency.module.php,095a1b43effec73955e31e790438de49
+Auto,Auto,,site/modules/Currency/ProcessCurrency.module.php,06b9281e396db002010bde1de57262eb
+Manual,Manuel,,site/modules/Currency/ProcessCurrency.module.php,e1ba155a9f2e8c3be94020eef32a0301
+"Failed to update base currency.","Échec de la mise à jour de la devise de base.",,site/modules/Currency/ProcessCurrency.module.php,e7d6c8e1639e00af5925611376c22438
+"Set as Base Currency","Définir comme devise de base",,site/modules/Currency/ProcessCurrency.module.php,eef33aed2f77f3fdbb6a0420d57449fe
+"Change Active Base Currency?","Changer la devise de base active ?",,site/modules/Currency/ProcessCurrency.module.php,5cfc0f6ceaba074f816864fda728d78e
+"Promoting {code} to base currency sets its rate to 1.00000000 and recalculates sibling exchange rates.","Promouvoir {code} en devise de base fixe son taux à 1.00000000 et recalcule les autres taux de change.",,site/modules/Currency/ProcessCurrency.module.php,9c8d2a6604f7fd82bcdee8cd99a3dd4f
+"Rate History","Historique des taux",,site/modules/Currency/ProcessCurrency.module.php,bd686ad2891349fdaf69ed8b98c41656
+"Currency Settings","Paramètres des devises",,site/modules/Currency/ProcessCurrency.module.php,1a37a8df19022969446b96c30088699a
+Back,Retour,,site/modules/Currency/ProcessCurrency.module.php,0557fa923dcee4d0f86b1409f5c2167f
+Save,Enregistrer,,site/modules/Currency/ProcessCurrency.module.php,c9cc8cce247e49bae79f15173ce97354
+"Invalid currency record identifier.","Identifiant d'enregistrement de devise invalide.",,site/modules/Currency/ProcessCurrency.module.php,8ac13906b17d597e1f62c2794d80ca9c
+"Requested currency record was not found.","L'enregistrement de devise demandé est introuvable.",,site/modules/Currency/ProcessCurrency.module.php,1512a58d2ae477e78b72a32a747f6ac1
+"You do not have permission to create currencies.","Vous n'avez pas la permission de créer des devises.",,site/modules/Currency/ProcessCurrency.module.php,3ac3a1be8e6d2449eff725da46891b0d
+"You do not have permission to modify currencies.","Vous n'avez pas l'autorisation de modifier les devises.",,site/modules/Currency/ProcessCurrency.module.php,d7d3445ace6d4e28894d9b7d9660a09e
+"Cannot delete the active base currency.","Impossible de supprimer la devise de base active.",,site/modules/Currency/ProcessCurrency.module.php,2475d2df707773996db0a08f2687d93d
+"Edit Currency","Modifier la devise",,site/modules/Currency/ProcessCurrency.module.php,3d5481299cf525508f5c1a1fc7d3f842
+"Save + Exit","Enregistrer et quitter",,site/modules/Currency/ProcessCurrency.module.php,4ec2fa1aa32d93e6fd11a255fc3507bc
+"Changes are disabled in demo mode.","Les modifications sont désactivées en mode démo.",,site/modules/Currency/ProcessCurrency.module.php,7064f0b743570ec2b2e4c55b7a8313ba
+"Synchronized %1$d currencies (%2$d history rows) from %3$s for %4$s.","%1$d devises (%2$d lignes d'historique) synchronisées depuis %3$s pour %4$s.",,site/modules/Currency/ProcessCurrency.module.php,c08d4adbc828920f63184afb8d8558c2
+"Amount, source currency, and target currency are required.","Le montant, la devise source et la devise cible sont obligatoires.",,site/modules/Currency/ProcessCurrency.module.php,cba5be5bea466143b6cbf57ceb2dfb47
+"Set %s as active base currency.","%s définie comme devise de base active.",,site/modules/Currency/ProcessCurrency.module.php,66cc284afcd7b027e10ea983d376dcf1
+Yes,Oui,,site/modules/Currency/ProcessCurrency.module.php,93cba07454f06a4a960172bbd6e2a435
+No,Non,,site/modules/Currency/ProcessCurrency.module.php,bafd7322c6e97d25b6299b5d6fe8920b
+Base,Base,,site/modules/Currency/src/Provider/CurrenciesDataProvider.php,095a1b43effec73955e31e790438de49
+"Manual Rates","Taux manuels",,site/modules/Currency/src/Provider/ManualProvider.php,2626ab2efd92e604b64f4742a4f48e7e
+"European Central Bank (ECB)","Banque centrale européenne (BCE)",,site/modules/Currency/src/Service/CurrencyConverter.php,9cc6925546e78ed3f838b7eec20bf755
+"Central Bank of Turkey (TCMB)","Banque centrale de Turquie (TCMB)",,site/modules/Currency/src/Service/CurrencyConverter.php,4473b3e4fc657ec9b8fbee32d9aae065
+"Manual Rates Only","Taux manuels uniquement",,site/modules/Currency/src/Service/CurrencyConverter.php,03bd9c771eeebf9412aac187bea3b299
+"Currency Settings","Paramètres des devises",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,1a37a8df19022969446b96c30088699a
+"Exchange Rate Provider","Fournisseur de taux de change",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e73be80b79476691e3128ca8d3490ef6
+"Active Rate Provider","Fournisseur actif",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,37d879521e5b1e750040435225f4644d
+"Select the default exchange rate feed used by currencies set to Auto.","Sélectionnez le fournisseur de taux par défaut utilisé pour les devises définies sur Auto.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f8b7e66abc91393352d737875fcd67a0
+"European Central Bank (ECB)","Banque centrale européenne (BCE)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,9cc6925546e78ed3f838b7eec20bf755
+"Central Bank of Turkey (TCMB)","Banque centrale de Turquie (TCMB)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,4473b3e4fc657ec9b8fbee32d9aae065
+"Manual Rates Only","Taux manuels uniquement",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,03bd9c771eeebf9412aac187bea3b299
+"TCMB Rate Column","Colonne de taux TCMB",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,11d648223b993aece8b80f92a7c2626f
+"Choose which Central Bank of Turkey XML column is imported when TCMB is active.","Choisissez quelle colonne XML de la Banque centrale de Turquie est importée lorsque TCMB est actif.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,4a1ab60d32f8e03218e7e40754f190ec
+"Forex Selling","Cours de vente devises",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,29530333b081d885d89b788d34282e3d
+"Forex Buying","Cours d'achat devises",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,c82e1958accf59f91d853234265b4942
+"Banknote Selling","Cours de vente billets",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f5212be43e4bc694de2bea9b144aa726
+"Banknote Buying","Cours d'achat billets",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6eed4c6a23cb79ea6e235d4f4058966d
+"Enable Scheduled Rate Synchronization","Activer la synchronisation planifiée des taux",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,ba48f7c029e162665d9aee297e321830
+"Automatically refresh exchange rates in the background on the configured schedule.","Actualiser automatiquement les taux de change en arrière-plan selon la planification configurée.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d7552a9eee9d72ba6c2d8bc726e94812
+"Sync Interval (Hours)","Intervalle de synchronisation (heures)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,ab2623daf9dfa8772e78069e98d54ad7
+"Minimum number of hours between scheduled exchange rate synchronizations (1–168).","Nombre minimal d’heures entre les synchronisations planifiées des taux de change (1–168).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e4485b9aecbb2aac8b09e4f042195301
+"Default Rounding Mode","Mode d'arrondi par défaut",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,4216327bbf286b1e6e9058e3d8e440ad
+"Rounding rule applied when converting amounts between currencies.","Règle d’arrondi appliquée lors de la conversion de montants entre devises.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f6d4596fe53e38f146e63d6ff25a746e
+"Half Up (Standard Commercial)","Arrondi supérieur à mi-chemin (Commercial standard)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,a10772321724e863b0b88983a44dcc0c
+"Half Even (Bankers Rounding)","Arrondi au pair (Bancaire)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,9df5756b813181a2e2ffc922d41b72c2
+"Half Down","Arrondi inférieur à mi-chemin",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,20ee201c0e94a4c66df745eb115c2a68
+"Ceiling (Toward +Infinity)","Plafond (vers +l'infini)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,40b644c0ba1777baaee7a86eb6028f40
+"Floor (Toward -Infinity)","Plancher (vers -l'infini)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8df94ff1fc43075942a4a132fda052a9
+"Display & History","Affichage et historique",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6f08c894c3f13b5b539aaeff148b669b
+"Allow Visitor Display Currency Selection","Autoriser le choix de la devise par les visiteurs",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6fa6e548a9d3e2acbdc0902d6f04940f
+"Let site visitors switch their display currency via cookie or session preference.","Permettez aux visiteurs de changer leur devise d’affichage via un cookie ou une préférence de session.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e4779cc603bd4eeea1e4fd05238a3360
+"Visitor Currency Cookie Name","Nom du cookie de devise visiteur",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,bb190e363db34d3c4e6d20ea31f4bb3b
+"Cookie name used to remember a visitor's selected display currency.","Nom du cookie utilisé pour mémoriser la devise d’affichage choisie par le visiteur.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,14bdb645481fd3f454a42cf41aaa39a8
+"Only letters, numbers, underscores, and hyphens are allowed (max 64 chars).","Seuls les lettres, chiffres, traits de soulignement et tirets sont autorisés (max. 64 caractères).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b15e3e7d99fe74c7b47d40ec25f29987
+"Cookie Lifetime (Days)","Durée du cookie (jours)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,7876224c25d9294342e29e56b0e06609
+"Number of days the visitor currency preference cookie remains valid (1–365).","Nombre de jours pendant lesquels le cookie de préférence de devise du visiteur reste valide (1–365).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8e79ac78969cc84c5b5948516769686f
+"Rate History Retention (Days, 0 = Unlimited)","Conservation de l'historique (jours, 0 = illimité)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d0fdf2ade5b4dd5bfbb19ce0c81316c1
+"How many days to keep daily rate snapshots before pruning (0 keeps history indefinitely).","Nombre de jours de conservation des instantanés quotidiens avant purge (0 conserve l’historique indéfiniment).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b3a2d9f398a72f4a678327c7de6fc719
+"Last Synchronization Timestamp","Horodatage de la dernière synchronisation",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d6eb86d2f2f6fbce8131766f0f6465b3
+"Last Sync Provider","Dernier fournisseur synchronisé",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,441ec4a100116902b6ffc38ead36cf32
+"Last Sync Status","Statut de la dernière synchronisation",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d73640c08088d77fe74700aae989246d
+Currencies,Devises,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,dfcfc43722eef1eab1e4a12e50a068b1
+"New Currency","Nouvelle devise",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,988ca3746e1c197655e916e519d3abb6
+Code,Code,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,ca0dbad92a874b2f69b549293387925e
+Name,Nom,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,49ee3087348e8d44e1feda1917443987
+Symbol,Symbole,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,02c86eb2792f3262c21d030a87e19793
+"Exchange Rate","Taux de change",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,a30223a3070685abab6c21b3923ad3ef
+"Spread (%)","Marge (%)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,594b98ae61f7dd78752bfade6ae55937
+Source,Source,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f31bbdd1b3e85bccd652680e16935819
+"ISO 4217 Code","Code ISO 4217",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,29e1c8aad450c5ce9841cf632b295b00
+"Three-letter ISO 4217 currency code used for pricing, conversions, and rate feeds.","Code devise ISO 4217 à trois lettres utilisé pour la tarification, les conversions et les flux de taux.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b794b72f6098428be40e96d9042649a4
+"Currency Name","Nom de la devise",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,199f7125fe654441ba84e306c1b2f18a
+"Display name shown in admin lists and storefront currency selectors.","Nom d’affichage présenté dans les listes d’administration et les sélecteurs de devise.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,a4608d41fb240ddbc8287141a9270cae
+"Currency symbol displayed next to formatted prices (e.g., €, $, £, ₺).","Symbole monétaire affiché à côté des prix formatés (par ex. €, $, £, ₺).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,11c17c6730f433537aa8cdb39bc7326c
+"Minor Units","Unités mineures",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d6de3c7e3798f95bb5f18962093a0e83
+"Number of decimal places for this currency (e.g., 2 for EUR/USD, 0 for JPY).","Nombre de décimales pour cette devise (par ex. 2 pour EUR/USD, 0 pour JPY).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,79fb0a4f015d20c00a65a1f4dfa77cd7
+"Sort Order","Ordre de tri",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,c20cc8f5bb7d26404f80b1c990c8a7fd
+"Display order in currency lists and dropdowns (lower numbers appear first).","Ordre d’affichage dans les listes et menus déroulants de devises (les plus petits nombres apparaissent en premier).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,2098a1555e5ae86502f3df83a0e5a15f
+"Choose Auto to follow the active provider in Settings, Manual for a fixed rate, or select a specific provider.","Choisissez Auto pour suivre le fournisseur actif des paramètres, Manuel pour un taux fixe ou un fournisseur spécifique.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,48cc693d7385112c8e6f5885770280e9
+Auto,Auto,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,06b9281e396db002010bde1de57262eb
+Manual,Manuel,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e1ba155a9f2e8c3be94020eef32a0301
+ECB,BCE,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f9fc0fa06bb53a5be7b15ba189cf17ba
+TCMB,TCMB,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8983549dd7394026f7bd2504807bbd8c
+"Exchange Rate (8dp vs Base)","Taux de change (8 déc. par rapport à la base)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,580e9fc05b2a7b9969345891a687d299
+"Value of 1 Base Currency unit in this currency (e.g., 1.08540000).","Valeur d'une unité de la devise de base dans cette devise (ex. 1.08540000).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,121489a408f4a279d90ed8ab8a15561f
+"Enter a positive decimal rate (e.g., 1.08540000).","Saisissez un taux décimal positif (par ex. 1.08540000).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,0ae7cd82fc9985fd4dc27812c35205eb
+"Conversion Spread (%)","Marge de conversion (%)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,5aa0ba02b64b1f8437a6c51d5499860b
+"Optional percentage markup applied when converting into this currency.","Majoration en pourcentage facultative appliquée lors de la conversion vers cette devise.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6dbbbac85d71eb1227551cd3a7b452c6
+"Enter a non-negative spread percentage up to 1000.00.","Saisissez un pourcentage de marge non négatif jusqu'à 1000.00.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,21d56461b7664772dd942e270c96edb4
+"Rounding Increment (Minor Units)","Pas d'arrondi (unités mineures)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,27ded34c2cd1241f1b1b2f93715c8e5b
+"Cash rounding step in minor units (e.g., 1 for 0.01, 5 for 0.05 CHF).","Pas d'arrondi en espèces en unités mineures (ex. 1 pour 0,01, 5 pour 0,05 CHF).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e1b8232cd2b2b03d124eac6b436cf419
+"Base Currency","Devise de base",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,58d5c14f81669ba2d7b24bd6664f7f87
+"Indicates the active base currency; promote another currency via the header action to change it.","Indique la devise de base active ; promouvez une autre devise via l’action d’en-tête pour la modifier.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,64e99697bbd50f86f2bb03c7cd315e42
+"Rate History","Historique des taux",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,bd686ad2891349fdaf69ed8b98c41656
+"Effective Date","Date d'effet",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8aafafabde98a942edf0b7ac68602e8c
+Pair,Paire,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d0bd662806a73209a1c6fbe55591fbff
+Provider,Fournisseur,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,27703c8f150ac4bb0a3a83a7857353af
+"Fetched At","Récupéré le",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,0feab6be783ce8f549e7106df19ce107
+"Quote Currency","Devise de cotation",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,dad24e9d8b86c4b340f40bc0a7158668
+Multi-Currency,Multi-devises,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,d09ad01f46fef6a05fe50739ba8a50e0
+Overview,"Vue d'ensemble",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,3b878279a04dc47d60932cb294d96259
+Currencies,Devises,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,dfcfc43722eef1eab1e4a12e50a068b1
+"Rate History","Historique des taux",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,bd686ad2891349fdaf69ed8b98c41656
+Configuration,Configuration,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,254f642527b45bc260048e30704edb39
+Settings,Paramètres,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,f4f70727dc34561dfde1a3c529b6205c
+Publish,Publier,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,110a4b01beabd53b661a47d4b44bd7a8
+"Set Draft","Mettre en brouillon",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,5c657df85958ec041cd9de39ecab133b
+"Move to Trash","Mettre à la corbeille",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,7a289ea949902e8fa53efb4b3b4ccea0
+"Move selected records to trash?","Mettre les enregistrements sélectionnés à la corbeille ?",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,bb3d3e97d788b9700e12e7f149580b84
+"Search currencies by code or name...","Rechercher des devises par code ou nom...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,65725b826a3029f24f9bf4f08bdf18f6
+"Filter by pair (e.g. EUR/USD) or provider...","Filtrer par paire (ex. EUR/USD) ou fournisseur...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,af53902441743db2009750aa96742523
