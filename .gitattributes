@@ -1,0 +1,42 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
+*.pdf binary
+
+/.github export-ignore
+/docs export-ignore
+/tests export-ignore
+/GLOSSARY.md export-ignore
+/vendor export-ignore
+/composer.lock export-ignore
+/node_modules export-ignore
+/.turbo export-ignore
+/resources export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/pnpm-lock.yaml export-ignore
+/tsconfig.json export-ignore
+/vite.config.ts export-ignore
+/vitest.config.ts export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml* export-ignore
+/.phpstan.cache export-ignore
+/.phpstan.result.cache export-ignore
+/.phpunit.cache export-ignore
+/.phpunit.result.cache export-ignore
+/test-results export-ignore
+/playwright-report export-ignore
+/release_notes.md export-ignore
+/Currency.zip export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+.DS_Store export-ignore

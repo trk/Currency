@@ -1,0 +1,11 @@
+{
+	"name": "@processwire/currency",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc --noEmit && vite build",
+		"dev": "vite build --watch",
+		"typecheck": "tsc --noEmit",
+		"test:unit": "../React/node_modules/.bin/vitest run --config vitest.config.ts"
+	}
+}

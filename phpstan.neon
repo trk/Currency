@@ -1,0 +1,13 @@
+parameters:
+	level: 8
+	phpVersion: 80400
+	tmpDir: /tmp/phpstan-currency
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	paths:
+		- src
+		- commands
+		- schedule
+		- Currency.module.php
+		- ProcessCurrency.module.php
+	treatPhpDocTypesAsCertain: false

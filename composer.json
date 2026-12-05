@@ -1,0 +1,64 @@
+{
+	"name": "trk/processwire-currency",
+	"description": "Multi-currency domain money arithmetic, immutable Money value objects, ECB/TCMB exchange rate sync, spread and increment rounding, historical FX lookup, intl formatting, and workspace suite for ProcessWire.",
+	"type": "pw-module",
+	"license": "MIT",
+	"keywords": [
+		"processwire",
+		"totoglu",
+		"currency",
+		"money",
+		"exchange-rates",
+		"tcmb",
+		"ecb",
+		"entries",
+		"react",
+		"inertia"
+	],
+	"homepage": "https://github.com/trk/Currency",
+	"authors": [
+		{
+			"name": "Iskender TOTOGLU",
+			"email": "iskender@totoglu.com",
+			"homepage": "https://totoglu.com/"
+		}
+	],
+	"require": {
+		"php": ">=8.4",
+		"ext-bcmath": "*",
+		"ext-curl": "*",
+		"ext-dom": "*",
+		"ext-libxml": "*",
+		"ext-simplexml": "*",
+		"trk/processwire-entries": "^1.0",
+		"trk/processwire-inertia": "^1.0",
+		"trk/processwire-react": "^1.0 || ^2.0"
+	},
+	"suggest": {
+		"ext-intl": "Recommended for locale-aware NumberFormatter currency output"
+	},
+	"autoload": {
+		"psr-4": {
+			"Totoglu\\Currency\\": "src/",
+			"Totoglu\\Currency\\Commands\\": "commands/"
+		}
+	},
+	"extra": {
+		"processwire-console": {
+			"commands": [
+				"Totoglu\\Currency\\Commands\\CurrencySyncCommand",
+				"Totoglu\\Currency\\Commands\\CurrencyListCommand",
+				"Totoglu\\Currency\\Commands\\CurrencyDoctorCommand"
+			]
+		}
+	},
+	"config": {
+		"process-timeout": 0,
+		"sort-packages": true,
+		"allow-plugins": {
+			"hari/pw-module": true
+		}
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true
+}

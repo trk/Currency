@@ -1,0 +1,30 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "react-jsx",
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"isolatedModules": true,
+		"resolveJsonModule": true,
+		"paths": {
+			"@/*": ["./resources/ts/*"],
+			"@pw/react": ["../React/resources/ts/sdk/index.ts"],
+			"@pw/react/*": ["../React/resources/ts/sdk/*.ts"],
+			"react": ["../React/node_modules/@types/react"],
+			"react/*": ["../React/node_modules/@types/react/*"],
+			"react/jsx-runtime": ["../React/node_modules/@types/react/jsx-runtime"],
+			"react-dom": ["../React/node_modules/@types/react-dom"],
+			"react-dom/*": ["../React/node_modules/@types/react-dom/*"]
+		}
+	},
+	"include": ["resources/ts/**/*.ts", "resources/ts/**/*.tsx"]
+}

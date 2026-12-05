@@ -1,0 +1,9 @@
+{
+	"label": "Currency",
+	"warnings": [
+		{
+			"severity": "info",
+			"message": "Currency settings (currency-settings), managed currencies (currency-currencies), and historical exchange rate snapshots (currency-rate-history) are included via Entries."
+		}
+	]
+}
