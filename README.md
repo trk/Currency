@@ -1,5 +1,7 @@
 # Currency
 
+> **Documentation:** [docs.totoglu.com/currency/](https://docs.totoglu.com/currency/)
+
 Multi-currency pricing, exact minor-unit `Money` arithmetic, arbitrary-precision decimal math, exchange-rate synchronization, historical rate auditing, and visitor currency resolution for ProcessWire 3.
 
 ## Requirements
