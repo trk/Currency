@@ -1,0 +1,55 @@
+---
+title: Currency for ProcessWire
+description: Exact integer minor-unit money arithmetic, ECB and TCMB exchange rate sync, historical FX lookup, cash-increment rounding, visitor currency resolution, and locale formatting for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Currency** (`trk/processwire-currency`) is the exact multi-currency arithmetic, exchange rate synchronization, and locale formatting engine for ProcessWire 3. Eliminate binary floating-point rounding bugs with integer minor-unit `Money` objects, sync official European Central Bank (ECB) and Central Bank of Turkey (TCMB) rates, query historical cross-rates, and manage visitor currency preferences from **Setup -> Currencies**.
+
+<Screenshot
+  lightSrc="/images/currency/currency-overview-light.png"
+  darkSrc="/images/currency/currency-overview-dark.png"
+  alt="Setup Currencies Overview dashboard displaying EUR base currency, 4 active currencies, ECB provider status, exchange rates table, and Live Currency Converter"
+  caption="Setup -> Currencies combines active currency management, official FX provider sync, and an interactive conversion preview."
+/>
+
+## What You Can Build With Currency
+
+<CardGrid>
+  <Card title="Exact Minor-Unit Arithmetic" icon="analytics">
+    Perform `add()`, `subtract()`, `multiply()`, `percentage()`, largest-remainder `allocate()`, and `applyIncrement()` cash rounding backed by `DecimalMath` (`ext-bcmath`) and 5 `RoundingMode` strategies.
+  </Card>
+  <Card title="ECB, TCMB & Custom Providers" icon="rocket">
+    Sync daily or historical rates via `EcbProvider`, `TcmbProvider` (`forex_selling` with 5-business-day holiday lookback), `ManualProvider`, or custom `ExchangeRateProviderInterface` adapters over SSRF-hardened `WireHttpTransport`.
+  </Card>
+  <Card title="Historical FX & Cross-Rates" icon="document">
+    Persist locked `currency-rate-history` snapshots under `CurrencyWriteLock` and look up exact point-in-time rates via `findRateOnOrBefore()` and `findCrossRateOnOrBefore()`.
+  </Card>
+  <Card title="Visitor Switcher & Formatting" icon="setting">
+    Resolve visitor currency preferences via session and `HttpOnly; SameSite=Lax` `pw_currency` cookies and format prices with `ext-intl` `MoneyFormatter` (`accounting`, `show_code`, `symbol_override`).
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Requires `ext-bcmath`, `ext-intl`, and `ext-curl` (for outbound HTTPS rate sync). |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot with pull-discovery metadata (`reactCapabilities`, `entriesBlueprints`, `entriesHooks`). |
+| Required Modules | `Inertia`, `React`, `Entries` | Backed by 3 `Entries` blueprints (`currency-settings`, `currency-currencies`, `currency-rate-history`). |
+| Companion Module | `ProcessCurrency` | Installed automatically at **Setup -> Currencies**. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every pricing calculation, visitor switcher, custom treasury provider, and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) charter pricing examples in `site/modules/Currency/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Currency?', href: '/currency/why-currency/', description: 'Compare Currency against float math and ad-hoc exchange rate scripts.' },
+    { title: 'Installation & Requirements', href: '/currency/installation/', description: 'Install Currency and verify your environment with currency:doctor.' },
+    { title: '5-Minute Quickstart', href: '/currency/quickstart/', description: 'Price a charter in EUR, allocate deposit splits, sync ECB rates, and convert to USD.' },
+  ]}
+/>

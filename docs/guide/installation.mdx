@@ -1,0 +1,64 @@
+---
+title: Installation & Requirements
+description: Install ProcessWire Currency via Composer or ProcessWire Admin, verify PHP extensions, and run currency:doctor.
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Prerequisites
+
+- **PHP 8.4+** with `ext-bcmath`, `ext-intl`, and `ext-curl` enabled.
+- **ProcessWire 3.0.271+** with `Inertia`, `React`, and `Entries` installed and active.
+
+## Install the Module
+
+<Tabs>
+  <TabItem label="Composer">
+    ```bash
+    composer require trk/processwire-currency
+    php vendor/bin/wire module:install Currency --json
+    ```
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Log in as a superuser and navigate to **Modules -> New**.
+    2. Use **Add Module from Directory** (enter `Currency`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    3. Click **Modules -> Refresh**, locate **Currency** under the **Site** tab, and click **Install**. ProcessWire automatically installs `ProcessCurrency` at **Setup -> Currencies**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Download and extract the release directory into `site/modules/Currency/`.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`).
+    3. Click **Install** next to **Currency** under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+On installation, Currency registers its 3 `Entries` blueprints (`currency-settings`, `currency-currencies`, `currency-rate-history`), seeds default currencies (`EUR` base plus common world currencies via `CurrencySeeds`), and installs the 3 RBAC permissions (`currency-view`, `currency-manage`, `currency-admin`).
+
+## Verify Your Setup
+
+Run the diagnostic command and list active currencies:
+
+```bash
+php vendor/bin/wire currency:doctor --json
+php vendor/bin/wire currency:list --json
+```
+
+## Enable Scheduled Exchange Rate Sync
+
+Currency ships `SyncExchangeRatesTask` (`schedule/SyncExchangeRatesTask.php`), scheduled `hourly()`. Whenever `autoSyncEnabled` is active, `activeProvider !== 'manual'`, and the configured `syncIntervalHours` window has elapsed, the scheduler refreshes rates automatically and prunes history older than `historyRetentionDays`.
+
+<Aside type="tip" title="Test Sync With Dry Run First">
+  Preview a live ECB or TCMB synchronization without writing to the database using `php vendor/bin/wire currency:sync --dry-run --json`.
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/currency/quickstart/', description: 'Price a yacht charter, split deposit and balance with zero rounding loss, and convert to USD.' },
+    { title: 'The Admin Workspace', href: '/currency/admin-workspace/', description: 'Tour Overview, Currencies, Currency Editor, Rate History, and Settings.' },
+  ]}
+/>

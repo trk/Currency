@@ -1,0 +1,98 @@
+---
+title: "Exchange Rates, Sync & History"
+description: Synchronize daily and historical FX rates from ECB, TCMB, Manual, or custom ExchangeRateProviderInterface adapters, and query point-in-time cross-rates.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Currency separates **live spot rates** (stored on `currency-currencies`) from **locked historical snapshots** (stored on `currency-rate-history`) so historical accounting lookups remain deterministic even after future rate updates.
+
+## Built-In Exchange Rate Providers
+
+| Provider Key | Class | Notes |
+| --- | --- | --- |
+| `ecb` | `EcbProvider` | Fetches European Central Bank daily XML (`eurofxref-daily.xml`) and 90-day historical XML (`eurofxref-hist-90d.xml`). |
+| `tcmb` | `TcmbProvider` | Fetches Central Bank of Turkey daily XML (`today.xml`) supporting `forex_selling` (and buying/banknote types), automatically skipping weekends and looking back up to 5 business days on public holidays (HTTP 404). |
+| `manual` | `ManualProvider` | Snapshots manually entered rates from `currency-currencies` into `currency-rate-history` without external network calls. |
+
+## Converting & Historical Cross-Rates
+
+```php
+<?php namespace ProcessWire;
+
+use Totoglu\Currency\Value\Money;
+
+$currency = Currency::requireInstance($wire);
+
+// Spot conversion with currency spread markup applied
+$usd = $currency->convert(Money::fromMajor('14700.00', 'EUR'), 'USD', date: null, applySpread: true);
+// $usd->converted, $usd->fxRate, $usd->provider, $usd->effectiveDate, $usd->spreadApplied
+
+// Exact 8-decimal rate lookup on or before a historical date (cross-rate aware)
+$rate = $currency->exchangeRate('USD', 'TRY', date: '2026-06-01', applySpread: false);
+
+// Direct RateHistoryRepository queries
+$hist = $currency->rateHistory();
+$direct = $hist->findRateOnOrBefore('EUR', 'USD', '2026-06-01');
+$cross = $hist->findCrossRateOnOrBefore('GBP', 'TRY', '2026-06-01');
+```
+
+## Synchronizing Rates & Atomic Base Currency Switching
+
+- **Live Sync (`syncRates()`):** Performs the HTTPS fetch outside database locks, then acquires `CurrencyWriteLock::run()` to persist `currency-rate-history` snapshots and update currencies whose `rate_source` is `auto` or matches the synced provider key (leaving `manual` and other provider-pinned currencies untouched).
+- **Historical Backfill (`syncRates($provider, '2026-06-01')`):** Writes locked snapshots to `currency-rate-history` without overwriting live spot rates or `last_sync_*` timestamps. Future dates (`> today`) are rejected.
+- **Atomic Base Currency Switch (`$currency->converter()->setBaseCurrency('USD', rebaseExistingRates: true)`):** Runs inside `CurrencyWriteLock::run()` via `Entries::saveMany()`, promoting the target currency to `1.00000000` and rebasing all sibling rates atomically.
+
+<Screenshot
+  lightSrc="/images/currency/currency-history-light.png"
+  darkSrc="/images/currency/currency-history-dark.png"
+  alt="Currency Rate History view displaying locked ECB, TCMB, and Manual snapshots"
+  caption="Every sync persists immutable rate snapshots that power point-in-time historical conversions and cross-rate resolution."
+/>
+
+## Registering a Custom Provider
+
+Implement `ExchangeRateProviderInterface` (`key()`, `label()`, `fetchRates()`) using `WireHttpTransport` and register it via `$currency->registerExchangeRateProvider($provider)` (provider keys must match `[a-z0-9_-]{1,32}`):
+
+```php
+<?php namespace ProcessWire;
+
+use Totoglu\Currency\Http\WireHttpTransport;
+
+$currency = Currency::requireInstance($wire);
+$currency->registerExchangeRateProvider(new AegeanTreasuryRateProvider(new WireHttpTransport()));
+```
+
+See `site/modules/Currency/examples/real-world/custom-rate-provider.php` for a complete implementation.
+
+### Step-by-Step: Adding a New Currency & Syncing Rates (Admin UI)
+
+1. Open **Setup -> Currencies -> Currencies** and click **+ New Currency**.
+2. Enter the ISO 4217 code (for example `GBP`), decimal places (`2`), optional spread markup percentage (`1.5`), and leave **Rate Source** set to `auto`.
+3. Save the currency, then return to **Setup -> Currencies -> Overview** and click **Sync Rates Now** (or run `php vendor/bin/wire currency:sync --json`).
+
+### Expected `currency:sync --json` Output
+
+```json
+{
+  "ok": true,
+  "provider": "ecb",
+  "baseCurrency": "EUR",
+  "effectiveDate": "2026-12-05",
+  "updated": ["USD", "GBP", "TRY"],
+  "skippedManual": []
+}
+```
+
+<Aside type="tip" title="Deterministic Unit Testing">
+  Inject a mock `HttpTransportInterface` via `$currency->setHttpTransport($fakeTransport)` in tests so `EcbProvider`, `TcmbProvider`, and custom providers run offline with zero network calls.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Visitor Currency & Formatting', href: '/currency/visitor-currency-and-formatting/', description: 'Implement visitor currency switchers and locale-aware MoneyFormatter output.' },
+    { title: 'Permissions & Security', href: '/currency/permissions-and-security/', description: 'Review WireHttpTransport SSRF pinning, RBAC permissions, and cookie protection.' },
+  ]}
+/>

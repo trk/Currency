@@ -1,0 +1,67 @@
+---
+title: The Admin Workspace
+description: Tour Setup -> Currencies across Overview, Currencies, Currency Editor, Rate History, and Settings.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessCurrency` mounts a dedicated React + Inertia workspace at **Setup -> Currencies** organized into **Multi-Currency** (`Overview`, `Currencies`, `Rate History`) and **Configuration** (`Settings`).
+
+## Overview & Live Currency Converter
+
+**Overview** displays the active base currency anchor, count of published vs. configured currencies, active FX provider, last synchronization timestamp, active currency spot rates, and the interactive **Live Currency Converter** (supporting optional historical dates and spread toggles).
+
+<Screenshot
+  lightSrc="/images/currency/currency-overview-light.png"
+  darkSrc="/images/currency/currency-overview-dark.png"
+  alt="Currency Overview displaying EUR base currency, 4 active currencies, ECB provider, spot exchange rates, and Live Currency Converter"
+  caption="Overview pairs KPI summaries with an interactive Live Currency Converter backed by exact DecimalMath."
+/>
+
+## Currencies List & Record Editor
+
+**Currencies** (`CurrenciesDataProvider`, `currency:currencies`) lists all active and draft ISO 4217 currencies with `★ Base` decoration, 8-decimal exchange rates, spread percentages, rate source (`Auto`, `Manual`, or provider key), and quick-edit actions.
+
+<Screenshot
+  lightSrc="/images/currency/currency-list-light.png"
+  darkSrc="/images/currency/currency-list-dark.png"
+  alt="Currencies list showing EUR marked Base alongside published USD, GBP, TRY and draft world currencies"
+  caption="Manage active and draft currencies, spreads, and sort order directly in Setup -> Currencies -> Currencies."
+/>
+
+Clicking any currency opens the delegated `Entries/RecordEditor` view with revision history (10 revisions), minor units, 8-decimal exchange rate, conversion spread percentage, cash rounding increment, and an atomic **Set as Base Currency** confirmation dialog (`Currency/CurrencyActionBar`).
+
+<Screenshot
+  lightSrc="/images/currency/currency-edit-light.png"
+  darkSrc="/images/currency/currency-edit-dark.png"
+  alt="Currency Editor for EUR showing ISO 4217 code, symbol, minor units, sort order, source, 8-decimal exchange rate, spread, and rounding increment"
+  caption="Configure minor units, rate source, spread markup, and cash rounding increments per currency."
+/>
+
+## Locked Rate History & Settings
+
+**Rate History** (`RateHistoryDataProvider`, `currency:history`) is a read-only, locked audit table of daily FX snapshots across ECB, TCMB, Manual, and custom providers with search by pair and export support.
+
+<Screenshot
+  lightSrc="/images/currency/currency-history-light.png"
+  darkSrc="/images/currency/currency-history-dark.png"
+  alt="Currency Rate History table displaying locked ECB, TCMB, and Manual exchange rate snapshots by effective date"
+  caption="Rate History preserves immutable point-in-time FX snapshots for historical invoice conversions and accounting audits."
+/>
+
+**Settings** (`currency-settings` singleton) configures the active FX provider (`ECB`, `TCMB`, `Manual`, or registered custom providers), scheduled sync interval (`1..168` hours), default `RoundingMode`, visitor currency cookie name/TTL, and history retention days (`0..3650`).
+
+<Screenshot
+  lightSrc="/images/currency/currency-settings-light.png"
+  darkSrc="/images/currency/currency-settings-dark.png"
+  alt="Currency Settings showing Active Rate Provider toggle, scheduled sync interval, and Default Rounding Mode selector"
+  caption="Configure automatic rate synchronization, default rounding behavior, and visitor cookie policies in Setup -> Currencies -> Settings."
+/>
+
+<NextSteps
+  items={[
+    { title: 'Money Value Objects & Arithmetic', href: '/currency/money-and-arithmetic/', description: 'Use Money factories, allocation, rounding increments, and DecimalMath.' },
+    { title: 'Exchange Rates, Sync & History', href: '/currency/exchange-rates-and-sync/', description: 'Configure ECB, TCMB, Manual, and custom ExchangeRateProviderInterface feeds.' },
+  ]}
+/>

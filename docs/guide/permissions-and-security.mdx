@@ -1,0 +1,49 @@
+---
+title: Permissions & Security
+description: Three-tier CurrencyAccess RBAC permissions, WireHttpTransport SSRF and DNS pinning, CSRF bridging, and base currency guards.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Currency enforces granular RBAC across financial configuration, rate synchronization, and administrative operations.
+
+## RBAC Permissions (`CurrencyAccess`)
+
+| Permission | Scope |
+| --- | --- |
+| `currency-view` | Read-only access to **Setup -> Currencies** Overview, Currencies list, Live Currency Converter (`./convert/`), and locked Rate History (including CSV/JSON export). |
+| `currency-manage` | Create and edit currencies, adjust spreads and sort order, export currency lists, and trigger manual rate synchronizations (`./sync/`). |
+| `currency-admin` | Full administrative access including **Settings**, changing the base currency (`./set-base/`), viewing/exporting trashed currency rows, and permanently deleting non-base currencies. |
+
+## Outbound SSRF Defense (`WireHttpTransport`)
+
+Every external exchange rate fetch runs through `Totoglu\Currency\Http\WireHttpTransport`:
+
+- **HTTPS-Only & Public DNS Pinning:** `assertSafePublicHttpsUrl()` resolves both `A` and `AAAA` DNS records and pins the validated IP via `CURL_IPRESOLVE_V4`/`CURL_IPRESOLVE_V6` + `CURLOPT_RESOLVE` to prevent DNS rebinding.
+- **Blocked Networks:** Rejects trailing-dot hosts, embedded credentials, IPv4 private/reserved ranges, CGNAT (`100.64.0.0/10`), TEST-NET ranges, multicast, and non-Global-Unicast IPv6 (including IPv4-mapped `::ffff:` and `2001:db8::/32`).
+- **Bounded Streams & Redirects:** Enforces a `5_242_880`-byte (`MAX_RESPONSE_BYTES`, 5 MiB) streamed write limit, caps manual redirects at 3 hops, and strips `Authorization`/`Cookie` headers across origins.
+
+## Admin Endpoint & Entry Hardening
+
+- **CSRF & Method Guards:** `./sync/`, `./convert/`, and `./set-base/` reject `GET` (`405 Allow: POST`), enforce `$config->demo` read-only protection (`403`), validate multi-source ProcessWire CSRF tokens, and emit `Cache-Control: private, no-store` JSON headers.
+- **`CurrencyEntryGuard`:** Prevents mutating `code` inline/bulk, blocks trashing or deleting the active base currency, and enforces reserved cookie name rejection.
+
+<Screenshot
+  lightSrc="/images/currency/currency-settings-light.png"
+  darkSrc="/images/currency/currency-settings-dark.png"
+  alt="Currency Settings screen restricted to currency-admin operators"
+  caption="Access to Currency Settings and base currency transitions is gated by the currency-admin permission."
+/>
+
+<Aside type="tip" title="Audit Health After Deployments">
+  Run `php vendor/bin/wire currency:doctor --json` in CI/CD pipelines; it exits with a non-zero status and structured diagnostics whenever an extension, base currency, or blueprint check fails.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/currency/api-hooks-and-cli/', description: 'Reference all Currency methods, hooks, CLI commands, and SyncExchangeRatesTask.' },
+    { title: 'Upgrading & Uninstalling', href: '/currency/uninstalling/', description: 'Safe upgrade steps and complete uninstall teardown.' },
+  ]}
+/>

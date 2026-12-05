@@ -1,0 +1,79 @@
+---
+title: 5-Minute Quickstart
+description: Sync exchange rates, calculate exact charter totals and deposit allocations, convert to a visitor currency, and format prices in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart follows the **Aegean Voyages** (`aegeanvoyages.example`) charter pricing examples in `site/modules/Currency/examples/real-world/`.
+
+<Steps>
+  1. **Sync official exchange rates via CLI**
+
+     Fetch the latest European Central Bank rates (or preview with `--dry-run` first):
+
+     ```bash
+     php vendor/bin/wire currency:sync --provider=ecb --dry-run --json
+     php vendor/bin/wire currency:sync --provider=ecb --json
+     ```
+
+  2. **Calculate exact charter totals and deposit splits**
+
+     ```php
+     <?php namespace ProcessWire;
+
+     use Totoglu\Currency\Domain\RoundingMode;
+     use Totoglu\Currency\Value\Money;
+
+     $currency = Currency::requireInstance($wire);
+
+     // Build Money from major string (never float)
+     $baseCharter = Money::fromMajor('14700.00', 'EUR');
+     $apa = $baseCharter->percentage('30', RoundingMode::HalfUp);
+     $totalEur = $baseCharter->add($apa);
+
+     // Split 30% deposit and 70% balance with zero cent loss
+     [$depositEur, $balanceEur] = $totalEur->allocate([30, 70]);
+     ```
+
+  3. **Convert to the visitor's active currency**
+
+     ```php
+     <?php namespace ProcessWire;
+
+     $activeCode = $currency->activeCurrency(); // defaults to base currency (EUR)
+     $conversion = $currency->convert($totalEur, $activeCode, date: null, applySpread: true);
+
+     echo $currency->format($conversion->converted, 'en_US', ['show_code' => true]);
+     ```
+
+  4. **Allow visitors to switch currencies safely**
+
+     ```php
+     <?php namespace ProcessWire;
+
+     $allowed = $currency->resolveAllowedCurrencies(['EUR', 'USD', 'GBP', 'TRY']);
+     $options = $currency->currencyOptions($allowed);
+
+     if ($input->requestMethod('POST') && $input->post->text('currency_code')) {
+         $session->CSRF->validate();
+         $currency->setActiveCurrency($input->post->text('currency_code'));
+     }
+     ```
+
+  5. **Verify in Setup -> Currencies**
+
+     Open **Setup -> Currencies -> Overview** to test spot and historical conversions in the **Live Currency Converter**, or inspect **Rate History** to audit locked daily snapshots.
+</Steps>
+
+<Aside type="tip" title="Starter Pack Files">
+  Copy the complete Aegean Voyages scripts from `site/modules/Currency/examples/real-world/charter-pricing-and-allocation.php`, `visitor-currency-switcher.php`, and `custom-rate-provider.php`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/currency/admin-workspace/', description: 'Tour every screen inside Setup -> Currencies.' },
+    { title: 'Money Value Objects & Arithmetic', href: '/currency/money-and-arithmetic/', description: 'Explore every Money operation, allocation rule, and RoundingMode.' },
+  ]}
+/>

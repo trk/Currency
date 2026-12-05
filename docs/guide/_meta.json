@@ -1,0 +1,41 @@
+{
+  "slug": "currency",
+  "title": "Currency",
+  "version": "1.0.3",
+  "icon": "analytics",
+  "qualityGate": "v2",
+  "sidebar": [
+    {
+      "label": "Overview",
+      "items": [
+        { "label": "Introduction", "slug": "currency" },
+        { "label": "Why Currency?", "slug": "currency/why-currency" },
+        { "label": "Core Concepts", "slug": "currency/core-concepts" }
+      ]
+    },
+    {
+      "label": "Get Started",
+      "items": [
+        { "label": "Installation & Requirements", "slug": "currency/installation" },
+        { "label": "5-Minute Quickstart", "slug": "currency/quickstart" },
+        { "label": "Permissions & Security", "slug": "currency/permissions-and-security" },
+        { "label": "Upgrading & Uninstalling", "slug": "currency/uninstalling" }
+      ]
+    },
+    {
+      "label": "Using Currency",
+      "items": [
+        { "label": "The Admin Workspace", "slug": "currency/admin-workspace" },
+        { "label": "Money Value Objects & Arithmetic", "slug": "currency/money-and-arithmetic" },
+        { "label": "Exchange Rates, Sync & History", "slug": "currency/exchange-rates-and-sync" },
+        { "label": "Visitor Currency & Formatting", "slug": "currency/visitor-currency-and-formatting" }
+      ]
+    },
+    {
+      "label": "Developers & Operations",
+      "items": [
+        { "label": "PHP API, Hooks & CLI", "slug": "currency/api-hooks-and-cli" }
+      ]
+    }
+  ]
+}
