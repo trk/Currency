@@ -215,3 +215,23 @@ test('remains immune to global bcscale(), handles PHP_INT_MIN formatting, and en
 		->and(\Totoglu\Currency\Support\CurrencyDate::isValid("2026-01-15\n"))->toBeFalse()
 		->and(\Totoglu\Currency\Support\CurrencyDate::isValid('2026-02-30'))->toBeFalse();
 });
+
+
+test('supports 8-decimal precision arithmetic and rejects raw float inputs on Money::fromMajor()', function (): void {
+	$btcA = Money::fromMajor('0.12345678', 'XBT', 8);
+	$btcB = Money::fromMajor('0.87654322', 'XBT', 8);
+
+	expect($btcA->amountMinor)->toBe(12_345_678)
+		->and($btcA->minorUnits)->toBe(8)
+		->and($btcA->add($btcB)->toMajorString())->toBe('1.00000000')
+		->and($btcA->multiply('2', RoundingMode::HalfUp)->toMajorString())->toBe('0.24691356');
+
+	$parts = $btcA->allocate([1, 1, 1]);
+	expect($parts[0]->amountMinor + $parts[1]->amountMinor + $parts[2]->amountMinor)->toBe(12_345_678);
+
+	$callWithFloat = static function (): Money {
+		/** @phpstan-ignore-next-line */
+		return Money::fromMajor(12.34, 'EUR');
+	};
+	expect($callWithFloat)->toThrow(\TypeError::class);
+});

@@ -53,14 +53,14 @@ test.describe('Currency Form Save-and-Reload Round-Trip E2E', () => {
 			await page.locator('[name="auto_sync_enabled"][value="0"]').check({ force: true });
 			await page.locator('input[name="sync_interval_hours"]').fill('12');
 			await page.locator('select[name="default_rounding_mode"]').selectOption('half_even');
-			await page.getByRole('tab', { name: 'Display & History' }).click();
+			await page.getByRole('tab', { name: /^Display$/i }).click();
 			await page.locator('[name="allow_visitor_override"][value="0"]').check({ force: true });
 			await page.locator('input[name="visitor_cookie_name"]').fill('e2e_ccy_cookie');
 			await page.locator('input[name="visitor_cookie_days"]').fill('45');
 			await page.locator('input[name="history_retention_days"]').fill('0');
 
 			await page.locator('button[type="submit"]:not([name="restore_revision_id"]):visible').first().click();
-			await expect(page.locator('main')).toContainText('Saved Currency Settings.', {
+			await expect(page.locator('main')).toContainText(/Saved (Currency )?Settings\./i, {
 				timeout: 60_000,
 			});
 
@@ -72,7 +72,7 @@ test.describe('Currency Form Save-and-Reload Round-Trip E2E', () => {
 			await expect(page.locator('[name="auto_sync_enabled"][value="0"]')).toBeChecked();
 			await expect(page.locator('input[name="sync_interval_hours"]')).toHaveValue('12');
 			await expect(page.locator('select[name="default_rounding_mode"]')).toHaveValue('half_even');
-			await page.getByRole('tab', { name: 'Display & History' }).click();
+			await page.getByRole('tab', { name: /^Display$/i }).click();
 			await expect(page.locator('[name="allow_visitor_override"][value="0"]')).toBeChecked();
 			await expect(page.locator('input[name="visitor_cookie_name"]')).toHaveValue('e2e_ccy_cookie');
 			await expect(page.locator('input[name="visitor_cookie_days"]')).toHaveValue('45');

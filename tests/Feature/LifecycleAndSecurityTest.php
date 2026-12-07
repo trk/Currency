@@ -2356,3 +2356,188 @@ test('enforces Currencies DataViewport RBAC parity across roles and strips editU
 		$currency->resetState();
 	}
 });
+
+
+test('exercises workspace/widget callbacks, historical/error convert, live set-base rebasing, mutate RBAC/non-scalar, and editor styleAssets', function (): void {
+	$wire = wire();
+	/** @var Entries $entries */
+	$entries = $wire->entries;
+	/** @var Users $users */
+	$users = $wire->users;
+	$roles = $wire->roles;
+	$permissions = $wire->permissions;
+	/** @var \ProcessWire\React $react */
+	$react = $wire->react;
+	$currency = Currency::requireInstance($wire);
+	$origUser = $wire->user;
+	$origMethod = $_SERVER['REQUEST_METHOD'] ?? null;
+	$origAccept = $_SERVER['HTTP_ACCEPT'] ?? null;
+	$origInertia = $_SERVER['HTTP_X_INERTIA'] ?? null;
+	$origBaseCode = $currency->baseCurrency()->code;
+
+	$viewRole = null;
+	$viewUser = null;
+	$styleHookId = null;
+	$redirectHookId = null;
+
+	try {
+		CurrencyBlueprints::register($entries);
+
+		// 1. Workspace statsCallback & currency-overview widget dataCallback
+		$wsDef = $react->workspaces()->get('currency');
+		expect($wsDef)->not->toBeNull();
+		if ($wsDef !== null && is_callable($wsDef->statsCallback)) {
+			$stats = ($wsDef->statsCallback)();
+			expect($stats)->toBeArray()->not->toBeEmpty();
+		}
+		$widgetDef = $react->widgets()->get('currency-overview');
+		expect($widgetDef)->not->toBeNull();
+		if ($widgetDef !== null && is_callable($widgetDef->dataCallback)) {
+			$widgetData = ($widgetDef->dataCallback)();
+			expect($widgetData)->toBeArray()
+				->and($widgetData['metrics'] ?? [])->toBeArray()->not->toBeEmpty()
+				->and($widgetData['actions'] ?? [])->toBeArray()->not->toBeEmpty();
+		}
+
+		// 2. ProcessCurrency::___executeConvert() historical date snapshot & unknown currency error path
+		$currency->rateHistory()->record('EUR', 'USD', '1.20000000', 'manual', '2025-02-15');
+		$proc = new ProcessCurrency();
+		$wire->wire($proc);
+		$proc->init();
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$_SERVER['HTTP_ACCEPT'] = 'application/json';
+		unset($_SERVER['HTTP_X_INERTIA']);
+		$csrfName = (string) $wire->session->CSRF->getTokenName();
+		$csrfVal = (string) $wire->session->CSRF->getTokenValue();
+
+		$wire->input->post->removeAll();
+		$wire->input->post->set($csrfName, $csrfVal);
+		$wire->input->post->set('amount', '100.00');
+		$wire->input->post->set('from', 'EUR');
+		$wire->input->post->set('to', 'USD');
+		$wire->input->post->set('date', '2025-02-15');
+		$wire->input->post->set('apply_spread', '0');
+		$histRes = json_decode($proc->___executeConvert(), true, 16, JSON_THROW_ON_ERROR);
+		expect($histRes['ok'] ?? false)->toBeTrue()
+			->and($histRes['data']['converted']['amountMajor'] ?? '')->toBe('120.00')
+			->and($histRes['data']['effectiveDate'] ?? '')->toBe('2025-02-15');
+
+		$wire->input->post->removeAll();
+		$wire->input->post->set($csrfName, $csrfVal);
+		$wire->input->post->set('amount', '10.00');
+		$wire->input->post->set('from', 'EUR');
+		$wire->input->post->set('to', 'ZZZ');
+		$errRes = json_decode($proc->___executeConvert(), true, 16, JSON_THROW_ON_ERROR);
+		expect($errRes['ok'] ?? true)->toBeFalse();
+
+		// 3. Live non-base ./set-base/ promotion & rebasing (EUR -> USD -> EUR)
+		$capturedRedirects = [];
+		$redirectHookId = $wire->addHookBefore('Session::redirect', static function (\ProcessWire\HookEvent $event) use (&$capturedRedirects): void {
+			$capturedRedirects[] = (string) $event->arguments(0);
+			$event->replace = true;
+		});
+
+		$wire->input->post->removeAll();
+		$wire->input->post->set($csrfName, $csrfVal);
+		$wire->input->post->set('code', 'USD');
+		$proc->___executeSetBase();
+		expect($currency->baseCurrency()->code)->toBe('USD')
+			->and($capturedRedirects)->not->toBeEmpty();
+
+		$wire->input->post->removeAll();
+		$wire->input->post->set($csrfName, $csrfVal);
+		$wire->input->post->set('code', $origBaseCode);
+		$proc->___executeSetBase();
+		expect($currency->baseCurrency()->code)->toBe($origBaseCode)
+			->and(count($capturedRedirects))->toBe(2);
+
+		// 4. CurrenciesDataProvider::mutate() enforces RBAC before DB lookup & ignores non-scalar $ids safely
+		$provider = new \Totoglu\Currency\Provider\CurrenciesDataProvider();
+		$wire->wire($provider);
+		expect($provider->mutate(\Totoglu\React\Contract\ReactDataProviderInterface::OP_PUBLISH, [['bad-array']], []))->toBe(0);
+
+		$roleName = 'pw-cur-mut-view-role';
+		$userName = 'pw-cur-mut-view-user';
+		$existingU = $users->get("name={$userName}");
+		if ($existingU instanceof User && $existingU->id > 0) {
+			$users->delete($existingU, true);
+		}
+		$existingR = $roles->get("name={$roleName}");
+		if ($existingR && $existingR->id > 0) {
+			$roles->delete($existingR, true);
+		}
+		$viewRole = $roles->add($roleName);
+		$viewPerm = $permissions->get(CurrencyAccess::PERMISSION_VIEW);
+		if ($viewPerm && $viewPerm->id > 0) {
+			$viewRole->addPermission($viewPerm);
+		}
+		$viewRole->save();
+		$viewUser = $users->add($userName);
+		$viewUser->pass = 'TestPass!2026CurrencyMut';
+		$viewUser->addRole($viewRole);
+		$viewUser->save();
+
+		$users->setCurrentUser($viewUser);
+		expect(static fn() => $provider->mutate(\Totoglu\React\Contract\ReactDataProviderInterface::OP_PUBLISH, ['00000000-0000-0000-0000-000000000000'], []))
+			->toThrow(WirePermissionException::class);
+
+		// 5. ProcessCurrency::renderDelegatedRecordEditor() enqueues extension styleAssets
+		$users->setCurrentUser($origUser);
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		unset($_SERVER['HTTP_ACCEPT'], $_SERVER['HTTP_X_INERTIA']);
+		$dummyCss = '/site/modules/Currency/resources/css/entries/Currency.css';
+		$styleHookId = $wire->addHookAfter('Entries::collectEditorExtensions', static function (\ProcessWire\HookEvent $event) use ($dummyCss): void {
+			$ext = is_array($event->return) ? $event->return : [];
+			$headerActions = is_array($ext['headerActions'] ?? null) ? $ext['headerActions'] : [];
+			$headerActions[] = [
+				'component' => 'Currency/CurrencyActionBar',
+				'props' => [],
+				'styleAssets' => [$dummyCss],
+			];
+			$ext['headerActions'] = $headerActions;
+			$event->return = $ext;
+		});
+		$proc->___executeSettings();
+		$enqueuedStyles = [];
+		foreach ($wire->config->styles as $s) {
+			$enqueuedStyles[] = (string) $s;
+		}
+		expect(implode("\n", $enqueuedStyles))->toContain('resources/css/entries/Currency.css');
+	} finally {
+		$histRec = $entries->findOne('type=' . CurrencyBlueprints::TYPE_RATE_HISTORY . ', effective_date=2025-02-15, pair=EUR/USD, include=all, limit=1');
+		if ($histRec instanceof EntryItem && !$histRec->isNull()) {
+			$entries->delete($histRec);
+		}
+		if (is_string($redirectHookId) && $redirectHookId !== '') {
+			$wire->removeHook($redirectHookId);
+		}
+		if (is_string($styleHookId) && $styleHookId !== '') {
+			$wire->removeHook($styleHookId);
+		}
+		if ($origUser instanceof User && $origUser->id > 0) {
+			$users->setCurrentUser($origUser);
+		}
+		if ($currency->baseCurrency()->code !== $origBaseCode) {
+			$currency->setBaseCurrency($origBaseCode, true);
+		}
+		if ($viewUser instanceof User && $viewUser->id > 0) {
+			$users->delete($viewUser, true);
+		}
+		if ($viewRole && $viewRole->id > 0) {
+			$roles->delete($viewRole, true);
+		}
+		$wire->input->post->removeAll();
+		foreach ([
+			'REQUEST_METHOD' => $origMethod,
+			'HTTP_ACCEPT' => $origAccept,
+			'HTTP_X_INERTIA' => $origInertia,
+		] as $key => $val) {
+			if ($val === null) {
+				unset($_SERVER[$key]);
+			} else {
+				$_SERVER[$key] = $val;
+			}
+		}
+		$currency->resetState();
+	}
+});
