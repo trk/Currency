@@ -35,10 +35,8 @@ use Totoglu\Entries\Storage\EntryHistoryManager;
 use Totoglu\Entries\Storage\EntryRepository;
 
 /**
- * @method void registerProviders()
- * @method array<string, mixed> resolveBlueprint(string $type, array<string, mixed> $schema)
+ * @method array<string, mixed> resolveBlueprint(string $type, array<string, mixed> $definition)
  * @method void afterSync(SyncResult $result)
- * @method void clearCache()
  */
 class Currency extends WireData implements Module
 {
@@ -62,6 +60,7 @@ class Currency extends WireData implements Module
 		'layout-dashboard',
 		'refresh',
 		'restore',
+		'settings',
 		'shield-check',
 		'sort',
 		'star',

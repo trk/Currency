@@ -143,17 +143,17 @@ final class CurrencyBlueprints
 	private static function settingsSchema(string $adminPerms, array $extraProviders = []): array
 	{
 		return [
-			'title' => __('Currency Settings', __FILE__),
+			'title' => __('Settings', __FILE__),
 			'kind' => 'single',
 			'hidden' => true,
 			'permission' => $adminPerms,
 			'drafts' => false,
 			'revisions' => 10,
-			'icon' => 'adjustments-horizontal',
+			'icon' => 'settings',
 			'fields' => [
 				'tab_providers' => [
 					'type' => 'tab',
-					'label' => __('Exchange Rate Provider', __FILE__),
+					'label' => __('Rate Provider', __FILE__),
 					'icon' => 'arrows-exchange',
 					'entityEncodeLabel' => 2,
 				],
@@ -194,7 +194,7 @@ final class CurrencyBlueprints
 				],
 				'sync_interval_hours' => [
 					'type' => 'integer',
-					'label' => __('Sync Interval (Hours)', __FILE__),
+					'label' => __('Sync Interval', __FILE__),
 					'description' => __('Minimum number of hours between scheduled exchange rate synchronizations (1–168).', __FILE__),
 					'default' => 24,
 					'required' => true,
@@ -219,7 +219,7 @@ final class CurrencyBlueprints
 				],
 				'tab_visitor' => [
 					'type' => 'tab',
-					'label' => __('Display & History', __FILE__),
+					'label' => __('Display', __FILE__),
 					'icon' => 'globe',
 					'entityEncodeLabel' => 2,
 				],
@@ -244,7 +244,7 @@ final class CurrencyBlueprints
 				],
 				'visitor_cookie_days' => [
 					'type' => 'integer',
-					'label' => __('Cookie Lifetime (Days)', __FILE__),
+					'label' => __('Cookie Lifetime', __FILE__),
 					'description' => __('Number of days the visitor currency preference cookie remains valid (1–365).', __FILE__),
 					'default' => 30,
 					'required' => true,
@@ -254,7 +254,7 @@ final class CurrencyBlueprints
 				],
 				'history_retention_days' => [
 					'type' => 'integer',
-					'label' => __('Rate History Retention (Days, 0 = Unlimited)', __FILE__),
+					'label' => __('History Retention', __FILE__),
 					'description' => __('How many days to keep daily rate snapshots before pruning (0 keeps history indefinitely).', __FILE__),
 					'default' => 365,
 					'required' => true,
@@ -393,7 +393,7 @@ final class CurrencyBlueprints
 				],
 				'exchange_rate' => [
 					'type' => 'text',
-					'label' => __('Exchange Rate (8dp vs Base)', __FILE__),
+					'label' => __('Exchange Rate', __FILE__),
 					'description' => __('Value of 1 Base Currency unit in this currency (e.g., 1.08540000).', __FILE__),
 					'required' => true,
 					'default' => '1.00000000',
@@ -407,7 +407,7 @@ final class CurrencyBlueprints
 				],
 				'spread_percent' => [
 					'type' => 'text',
-					'label' => __('Conversion Spread (%)', __FILE__),
+					'label' => __('Conversion Spread', __FILE__),
 					'description' => __('Optional percentage markup applied when converting into this currency.', __FILE__),
 					'default' => '0.00',
 					'mono' => true,
@@ -420,7 +420,7 @@ final class CurrencyBlueprints
 				],
 				'rounding_increment' => [
 					'type' => 'integer',
-					'label' => __('Rounding Increment (Minor Units)', __FILE__),
+					'label' => __('Rounding Increment', __FILE__),
 					'description' => __('Cash rounding step in minor units (e.g., 1 for 0.01, 5 for 0.05 CHF).', __FILE__),
 					'default' => 1,
 					'required' => true,

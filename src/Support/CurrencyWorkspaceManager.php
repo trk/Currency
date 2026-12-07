@@ -103,7 +103,7 @@ final class CurrencyWorkspaceManager extends Wire
 		?User $user = null,
 	): array {
 		$canAdmin = CurrencyAccess::canAdmin($user);
-		$base = rtrim($baseUrl, '/') . '/';
+		$base = $baseUrl !== '' ? rtrim($baseUrl, '/') . '/' : '';
 		$activeCount = (int) ($telemetry['activeCount'] ?? 0);
 		$historyCount = (int) ($telemetry['historyCount'] ?? 0);
 
@@ -151,7 +151,7 @@ final class CurrencyWorkspaceManager extends Wire
 						'key' => 'settings',
 						'slug' => 'settings/',
 						'label' => $this->_('Settings'),
-						'icon' => 'adjustments-horizontal',
+						'icon' => 'settings',
 						'href' => $base . 'settings/',
 						'active' => $activeTab === 'settings',
 					],
@@ -160,41 +160,6 @@ final class CurrencyWorkspaceManager extends Wire
 		}
 
 		return $sections;
-	}
-
-	/**
-	 * Build ProcessWire admin dropdown `NavJSON` items derived from the canonical workspace navigation tree.
-	 *
-	 * @param array<string, mixed> $telemetry
-	 * @return list<array{url: string, label: string, icon: string, badge?: string, separator?: bool}>
-	 */
-	public function buildNavJsonItems(array $telemetry, ?User $user = null): array
-	{
-		$items = [];
-		foreach ($this->buildNavSections('', '', $telemetry, $user) as $secIdx => $section) {
-			if (!isset($section['items']) || !is_array($section['items'])) {
-				continue;
-			}
-			foreach ($section['items'] as $itemIdx => $navItem) {
-				if (!is_array($navItem)) {
-					continue;
-				}
-				$entry = [
-					'url' => (string) ($navItem['slug'] ?? ''),
-					'label' => (string) ($navItem['label'] ?? ''),
-					'icon' => (string) ($navItem['icon'] ?? ''),
-				];
-				if (array_key_exists('badge', $navItem) && $navItem['badge'] !== null && (is_int($navItem['badge']) || is_string($navItem['badge']))) {
-					$entry['badge'] = (string) $navItem['badge'];
-				}
-				if (($secIdx === 0 && ($navItem['key'] ?? '') === 'currencies') || ($secIdx > 0 && $itemIdx === 0)) {
-					$entry['separator'] = true;
-				}
-				$items[] = $entry;
-			}
-		}
-
-		return $items;
 	}
 
 	/**

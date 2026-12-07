@@ -178,8 +178,6 @@ class ProcessCurrency extends ProcessReact
 		CurrencyAccess::assertView();
 		$entries = Entries::requireInstance($this);
 		$mgr = $this->workspaceManager($entries);
-		$items = $mgr->buildNavJsonItems($mgr->navCounts(), $this->wire()->user);
-
 		$navOptions = $options;
 		if (CurrencyAccess::canManage()) {
 			$navOptions['add'] = 'edit/';
@@ -189,7 +187,10 @@ class ProcessCurrency extends ProcessReact
 			$navOptions['add'] = null;
 		}
 
-		return $this->buildAdminNavJSON($items, $navOptions);
+		return $this->buildAdminNavJSONFromSections(
+			$mgr->buildNavSections('', '', $mgr->navCounts(), $this->wire()->user),
+			$navOptions,
+		);
 	}
 
 	public function ___execute(): string
@@ -263,7 +264,7 @@ class ProcessCurrency extends ProcessReact
 			$isModal = $this->isModalRequest();
 			$mgr = $this->workspaceManager($entries);
 
-			$this->safeHeadline($this->_('Currency Settings'));
+			$this->safeHeadline($this->_('Settings'));
 
 			$spec = new DualSourceEditorSpec(
 				source: new RecordSourceConfig(
@@ -274,8 +275,8 @@ class ProcessCurrency extends ProcessReact
 				returnUrl: $base,
 				workspace: $this->buildWorkspaceNavContext('settings', $base, $mgr, $mgr->navCounts()),
 				header: [
-					'title' => $this->_('Currency Settings'),
-					'icon' => 'adjustments-horizontal',
+					'title' => $this->_('Settings'),
+					'icon' => 'settings',
 					'backHref' => $base,
 					'backLabel' => $this->_('Back'),
 				],
@@ -482,162 +483,168 @@ class ProcessCurrency extends ProcessReact
 
 	public function ___executeSync(): string
 	{
-		CurrencyAccess::assertManage();
-		$input = $this->wire()->input;
-		$wantsJson = empty($_SERVER['HTTP_X_INERTIA'])
-			&& str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
+		return Inertia::withoutEntityEncoding(function (): string {
+			CurrencyAccess::assertManage();
+			$input = $this->wire()->input;
+			$wantsJson = empty($_SERVER['HTTP_X_INERTIA'])
+				&& str_contains(strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? '')), 'application/json');
 
-		if ($this->isDemoWriteBlocked()) {
-			$demoMsg = $this->_('Changes are disabled in demo mode.');
-			if ($wantsJson) {
-				return $this->jsonError($demoMsg, 403);
-			}
-			throw new WirePermissionException($demoMsg);
-		}
-
-		if (!$input->requestMethod('POST')) {
-			$this->sendMethodNotAllowed();
-			throw new WireException('Method not allowed.');
-		}
-
-		$payload = $this->readJsonOrPostPayload();
-		$providerKey = is_scalar($payload['provider'] ?? null) && trim((string) $payload['provider']) !== ''
-			? strtolower(trim((string) $payload['provider']))
-			: null;
-		$date = is_scalar($payload['date'] ?? null) && trim((string) $payload['date']) !== ''
-			? trim((string) $payload['date'])
-			: null;
-		$returnTo = is_scalar($payload['return_to'] ?? null)
-			? trim((string) $payload['return_to'])
-			: '';
-
-		$currencyMod = Currency::requireInstance($this);
-
-		try {
-			$result = $currencyMod->syncRates($providerKey, $date);
-			$msg = sprintf(
-				$this->_('Synchronized %1$d currencies (%2$d history rows) from %3$s for %4$s.'),
-				$result->updatedCount,
-				$result->historyCount,
-				strtoupper($result->provider),
-				$result->effectiveDate
-			);
-
-			if ($wantsJson) {
-				return $this->jsonOk($result->toArray());
+			if ($this->isDemoWriteBlocked()) {
+				$demoMsg = $this->_('Changes are disabled in demo mode.');
+				if ($wantsJson) {
+					return $this->jsonError($demoMsg, 403);
+				}
+				throw new WirePermissionException($demoMsg);
 			}
 
-			$this->message($msg);
-		} catch (WirePermissionException | WireCSRFException $e) {
-			throw $e;
-		} catch (\InvalidArgumentException $e) {
-			$this->wire()->log->save('currency', 'FX sync validation failed: ' . $e->getMessage());
-			if ($wantsJson) {
-				return $this->jsonError($e->getMessage(), 422);
+			if (!$input->requestMethod('POST')) {
+				$this->sendMethodNotAllowed();
+				throw new WireException('Method not allowed.');
 			}
-			$this->error($e->getMessage());
-		} catch (\Throwable $e) {
-			$this->wire()->log->save('currency', 'FX sync failed: ' . $e->getMessage());
-			$safeError = $this->_('Exchange rate synchronization failed.');
-			if ($wantsJson) {
-				return $this->jsonError($safeError, 422);
+
+			$payload = $this->readJsonOrPostPayload();
+			$providerKey = is_scalar($payload['provider'] ?? null) && trim((string) $payload['provider']) !== ''
+				? strtolower(trim((string) $payload['provider']))
+				: null;
+			$date = is_scalar($payload['date'] ?? null) && trim((string) $payload['date']) !== ''
+				? trim((string) $payload['date'])
+				: null;
+			$returnTo = is_scalar($payload['return_to'] ?? null)
+				? trim((string) $payload['return_to'])
+				: '';
+
+			$currencyMod = Currency::requireInstance($this);
+
+			try {
+				$result = $currencyMod->syncRates($providerKey, $date);
+				$msg = sprintf(
+					$this->_('Synchronized %1$d currencies (%2$d history rows) from %3$s for %4$s.'),
+					$result->updatedCount,
+					$result->historyCount,
+					strtoupper($result->provider),
+					$result->effectiveDate
+				);
+
+				if ($wantsJson) {
+					return $this->jsonOk($result->toArray());
+				}
+
+				$this->message($msg);
+			} catch (WirePermissionException | WireCSRFException $e) {
+				throw $e;
+			} catch (\InvalidArgumentException $e) {
+				$this->wire()->log->save('currency', 'FX sync validation failed: ' . $e->getMessage());
+				if ($wantsJson) {
+					return $this->jsonError($e->getMessage(), 422);
+				}
+				$this->error($e->getMessage());
+			} catch (\Throwable $e) {
+				$this->wire()->log->save('currency', 'FX sync failed: ' . $e->getMessage());
+				$safeError = $this->_('Exchange rate synchronization failed.');
+				if ($wantsJson) {
+					return $this->jsonError($safeError, 422);
+				}
+				$this->error($safeError);
 			}
-			$this->error($safeError);
-		}
 
-		$base = $this->adminRootUrl();
-		$target = $this->resolveSafeReturnUrl($returnTo, $base);
-		$this->wire()->session->redirect($target, false);
+			$base = $this->adminRootUrl();
+			$target = $this->resolveSafeReturnUrl($returnTo, $base);
+			$this->wire()->session->redirect($target, false);
 
-		return '';
+			return '';
+		});
 	}
 
 	public function ___executeConvert(): string
 	{
-		try {
-			CurrencyAccess::assertView();
-			if ($this->isDemoWriteBlocked()) {
-				return $this->jsonError($this->_('Changes are disabled in demo mode.'), 403);
+		return Inertia::withoutEntityEncoding(function (): string {
+			try {
+				CurrencyAccess::assertView();
+				if ($this->isDemoWriteBlocked()) {
+					return $this->jsonError($this->_('Changes are disabled in demo mode.'), 403);
+				}
+				if (!$this->wire()->input->requestMethod('POST')) {
+					return $this->jsonError('Method not allowed.', 405);
+				}
+
+				$payload = $this->readJsonOrPostPayload();
+				$amountRaw = is_scalar($payload['amount'] ?? null) ? trim((string) $payload['amount']) : '';
+				$from = is_scalar($payload['from'] ?? null) ? strtoupper(trim((string) $payload['from'])) : '';
+				$to = is_scalar($payload['to'] ?? null) ? strtoupper(trim((string) $payload['to'])) : '';
+				$date = is_scalar($payload['date'] ?? null) && trim((string) $payload['date']) !== ''
+					? trim((string) $payload['date'])
+					: null;
+				$applySpread = array_key_exists('apply_spread', $payload)
+					? self::parseBooleanFlag($payload['apply_spread'])
+					: true;
+
+				if ($amountRaw === '' || $from === '' || $to === '') {
+					return $this->jsonError($this->_('Amount, source currency, and target currency are required.'), 422);
+				}
+
+				$currencyMod = Currency::requireInstance($this);
+				$money = $currencyMod->money($amountRaw, $from);
+				$result = $currencyMod->convert($money, $to, $date, $applySpread);
+
+				return $this->jsonOk([
+					'originalFormatted' => $currencyMod->format($result->original),
+					'convertedFormatted' => $currencyMod->format($result->converted),
+					'original' => $result->original->toArray(),
+					'converted' => $result->converted->toArray(),
+					'fxRate' => $result->fxRate,
+					'provider' => $result->provider,
+					'effectiveDate' => $result->effectiveDate,
+					'spreadApplied' => $result->spreadApplied,
+				]);
+			} catch (WirePermissionException | WireCSRFException $e) {
+				throw $e;
+			} catch (\InvalidArgumentException $e) {
+				return $this->jsonError($e->getMessage(), 422);
+			} catch (\Throwable $e) {
+				$this->wire()->log->save('currency', 'FX conversion failed: ' . $e->getMessage());
+
+				return $this->jsonError($this->_('Conversion failed.'), 422);
 			}
-			if (!$this->wire()->input->requestMethod('POST')) {
-				return $this->jsonError('Method not allowed.', 405);
-			}
-
-			$payload = $this->readJsonOrPostPayload();
-			$amountRaw = is_scalar($payload['amount'] ?? null) ? trim((string) $payload['amount']) : '';
-			$from = is_scalar($payload['from'] ?? null) ? strtoupper(trim((string) $payload['from'])) : '';
-			$to = is_scalar($payload['to'] ?? null) ? strtoupper(trim((string) $payload['to'])) : '';
-			$date = is_scalar($payload['date'] ?? null) && trim((string) $payload['date']) !== ''
-				? trim((string) $payload['date'])
-				: null;
-			$applySpread = array_key_exists('apply_spread', $payload)
-				? self::parseBooleanFlag($payload['apply_spread'])
-				: true;
-
-			if ($amountRaw === '' || $from === '' || $to === '') {
-				return $this->jsonError($this->_('Amount, source currency, and target currency are required.'), 422);
-			}
-
-			$currencyMod = Currency::requireInstance($this);
-			$money = $currencyMod->money($amountRaw, $from);
-			$result = $currencyMod->convert($money, $to, $date, $applySpread);
-
-			return $this->jsonOk([
-				'originalFormatted' => $currencyMod->format($result->original),
-				'convertedFormatted' => $currencyMod->format($result->converted),
-				'original' => $result->original->toArray(),
-				'converted' => $result->converted->toArray(),
-				'fxRate' => $result->fxRate,
-				'provider' => $result->provider,
-				'effectiveDate' => $result->effectiveDate,
-				'spreadApplied' => $result->spreadApplied,
-			]);
-		} catch (WirePermissionException | WireCSRFException $e) {
-			throw $e;
-		} catch (\InvalidArgumentException $e) {
-			return $this->jsonError($e->getMessage(), 422);
-		} catch (\Throwable $e) {
-			$this->wire()->log->save('currency', 'FX conversion failed: ' . $e->getMessage());
-
-			return $this->jsonError($this->_('Conversion failed.'), 422);
-		}
+		});
 	}
 
 	public function ___executeSetBase(): string
 	{
-		CurrencyAccess::assertAdmin();
-		$input = $this->wire()->input;
-		if ($this->isDemoWriteBlocked()) {
-			throw new WirePermissionException($this->_('Changes are disabled in demo mode.'));
-		}
-		if (!$input->requestMethod('POST')) {
-			$this->sendMethodNotAllowed();
-			throw new WireException('Method not allowed.');
-		}
+		return Inertia::withoutEntityEncoding(function (): string {
+			CurrencyAccess::assertAdmin();
+			$input = $this->wire()->input;
+			if ($this->isDemoWriteBlocked()) {
+				throw new WirePermissionException($this->_('Changes are disabled in demo mode.'));
+			}
+			if (!$input->requestMethod('POST')) {
+				$this->sendMethodNotAllowed();
+				throw new WireException('Method not allowed.');
+			}
 
-		$payload = $this->readJsonOrPostPayload();
-		$code = is_scalar($payload['code'] ?? null) ? strtoupper(trim((string) $payload['code'])) : '';
-		$returnTo = is_scalar($payload['return_to'] ?? null) ? trim((string) $payload['return_to']) : '';
+			$payload = $this->readJsonOrPostPayload();
+			$code = is_scalar($payload['code'] ?? null) ? strtoupper(trim((string) $payload['code'])) : '';
+			$returnTo = is_scalar($payload['return_to'] ?? null) ? trim((string) $payload['return_to']) : '';
 
-		$currencyMod = Currency::requireInstance($this);
-		try {
-			$newBase = $currencyMod->converter()->setBaseCurrency($code, true);
-			$this->message(sprintf($this->_('Set %s as active base currency.'), $newBase->code));
-		} catch (WirePermissionException | WireCSRFException $e) {
-			throw $e;
-		} catch (\InvalidArgumentException $e) {
-			$this->wire()->log->save('currency', 'Base currency validation failed: ' . $e->getMessage());
-			$this->error($e->getMessage());
-		} catch (\Throwable $e) {
-			$this->wire()->log->save('currency', 'Base currency update failed: ' . $e->getMessage());
-			$this->error($this->_('Failed to update base currency.'));
-		}
+			$currencyMod = Currency::requireInstance($this);
+			try {
+				$newBase = $currencyMod->converter()->setBaseCurrency($code, true);
+				$this->message(sprintf($this->_('Set %s as active base currency.'), $newBase->code));
+			} catch (WirePermissionException | WireCSRFException $e) {
+				throw $e;
+			} catch (\InvalidArgumentException $e) {
+				$this->wire()->log->save('currency', 'Base currency validation failed: ' . $e->getMessage());
+				$this->error($e->getMessage());
+			} catch (\Throwable $e) {
+				$this->wire()->log->save('currency', 'Base currency update failed: ' . $e->getMessage());
+				$this->error($this->_('Failed to update base currency.'));
+			}
 
-		$base = $this->adminRootUrl();
-		$target = $this->resolveSafeReturnUrl($returnTo, $base);
-		$this->wire()->session->redirect($target, false);
+			$base = $this->adminRootUrl();
+			$target = $this->resolveSafeReturnUrl($returnTo, $base);
+			$this->wire()->session->redirect($target, false);
 
-		return '';
+			return '';
+		});
 	}
 
 	/**
@@ -695,12 +702,15 @@ class ProcessCurrency extends ProcessReact
 			}
 		}
 
+		$extraStyles = isset($props['styleAssets']) && is_array($props['styleAssets'])
+			? array_values(array_filter($props['styleAssets'], static fn(mixed $asset): bool => is_string($asset) && $asset !== ''))
+			: [];
 		$extraScripts = isset($props['scriptAssets']) && is_array($props['scriptAssets'])
 			? array_values(array_filter($props['scriptAssets'], static fn(mixed $asset): bool => is_string($asset) && $asset !== ''))
 			: [];
 		$react = $this->react();
 		$config = $this->wire()->config;
-		foreach ($react->resolveInertiaStyleAssets($entries->getEditorStyleAssets()) as $cssUrl) {
+		foreach ($react->resolveInertiaStyleAssets(array_values(array_unique(array_merge($entries->getEditorStyleAssets(), $extraStyles)))) as $cssUrl) {
 			$config->styles->add($cssUrl);
 		}
 		foreach ($react->resolveInertiaScriptAssets(array_values(array_unique(array_merge($entries->getEditorScriptAssets(), $extraScripts)))) as $jsUrl) {

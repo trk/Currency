@@ -167,23 +167,23 @@ final class TcmbProvider implements ExchangeRateProviderInterface
 				continue;
 			}
 
-			$unitRaw = str_replace(',', '.', trim((string) ($node->Unit ?? '1')));
-			if (preg_match('/^\d+(?:\.\d+)?$/', $unitRaw) !== 1 || DecimalMath::compare($unitRaw, '0') <= 0) {
-				continue;
-			}
-
-			$rawRate = str_replace(',', '.', trim((string) ($node->{$tag} ?? '')));
-			if (preg_match('/^\d+(?:\.\d+)?$/', $rawRate) !== 1 || DecimalMath::compare($rawRate, '0') <= 0) {
-				continue;
-			}
-
 			// TCMB publishes "Unit CODE = Rate TRY" (e.g. 100 JPY = 22.15 TRY -> 1 JPY = 0.2215 TRY)
 			try {
+				$unitRaw = str_replace(',', '.', trim((string) ($node->Unit ?? '1')));
+				if (preg_match('/^\d+(?:\.\d+)?$/', $unitRaw) !== 1 || DecimalMath::compare($unitRaw, '0') <= 0) {
+					continue;
+				}
+
+				$rawRate = str_replace(',', '.', trim((string) ($node->{$tag} ?? '')));
+				if (preg_match('/^\d+(?:\.\d+)?$/', $rawRate) !== 1 || DecimalMath::compare($rawRate, '0') <= 0) {
+					continue;
+				}
+
 				$tryPerCode = DecimalMath::divide($rawRate, $unitRaw, 12, RoundingMode::HalfUp);
+				if (DecimalMath::compare($tryPerCode, '0') <= 0) {
+					continue;
+				}
 			} catch (\InvalidArgumentException) {
-				continue;
-			}
-			if (DecimalMath::compare($tryPerCode, '0') <= 0) {
 				continue;
 			}
 

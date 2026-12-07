@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Totoglu\Currency\Provider;
 
+use ProcessWire\Entries;
 use ProcessWire\Wire;
 use ProcessWire\WirePermissionException;
 use Totoglu\Currency\Storage\CurrencyBlueprints;
@@ -213,6 +214,9 @@ final class CurrenciesDataProvider extends Wire implements
 		if (!CurrencyAccess::canManage()) {
 			return null;
 		}
+		if ($recordId === '__new__') {
+			return $this->inner()->resolveQuickEditForm($recordId, $context);
+		}
 		$record = $this->inner()->findById($recordId);
 		if (!$record instanceof ReactRecord || self::isTrashedRecord($record)) {
 			return null;
@@ -238,8 +242,14 @@ final class CurrenciesDataProvider extends Wire implements
 		if (!CurrencyAccess::canManage()) {
 			return ['ok' => false, 'message' => 'You do not have permission to edit currencies.'];
 		}
+		if ($id === '__new__') {
+			return $this->inner()->saveQuickEdit($id, $payload);
+		}
 		$record = $this->inner()->findById($id);
-		if (!$record instanceof ReactRecord || self::isTrashedRecord($record)) {
+		if (!$record instanceof ReactRecord) {
+			return ['ok' => false, 'message' => 'Currency record was not found.'];
+		}
+		if (self::isTrashedRecord($record)) {
 			return ['ok' => false, 'message' => 'Trashed currencies cannot be edited.'];
 		}
 
@@ -326,6 +336,18 @@ final class CurrenciesDataProvider extends Wire implements
 		}
 
 		$op = strtolower(trim($operation));
+		$adminOps = [
+			ReactDataProviderInterface::OP_TRASH,
+			ReactDataProviderInterface::OP_DELETE,
+			ReactDataProviderInterface::OP_RESTORE,
+			ReactDataProviderInterface::OP_EMPTY_TRASH,
+		];
+		if (in_array($op, $adminOps, true)) {
+			CurrencyAccess::assertAdmin();
+		} else {
+			CurrencyAccess::assertManage();
+		}
+
 		$fieldKey = is_scalar($payload['field'] ?? null) ? strtolower(trim((string) $payload['field'])) : '';
 		if (
 			in_array($op, [ReactDataProviderInterface::OP_UPDATE_FIELD, ReactDataProviderInterface::OP_TOGGLE_FIELD], true)
@@ -339,6 +361,40 @@ final class CurrenciesDataProvider extends Wire implements
 		}
 		if (isset($payload['values']) && is_array($payload['values'])) {
 			unset($payload['values']['code']);
+		}
+
+		$trashOps = [
+			ReactDataProviderInterface::OP_DELETE,
+			ReactDataProviderInterface::OP_RESTORE,
+			ReactDataProviderInterface::OP_EMPTY_TRASH,
+		];
+		if (!in_array($op, $trashOps, true) && $ids !== []) {
+			$scalarIds = [];
+			foreach ($ids as $rawId) {
+				if (!is_scalar($rawId)) {
+					continue;
+				}
+				$cleanId = trim((string) $rawId);
+				if ($cleanId !== '') {
+					$scalarIds[] = $cleanId;
+				}
+			}
+			if ($scalarIds === []) {
+				return 0;
+			}
+			$entries = Entries::requireInstance($this);
+			$items = $entries->getMany($scalarIds, CurrencyBlueprints::TYPE_CURRENCIES);
+			$liveIds = [];
+			foreach ($scalarIds as $cleanId) {
+				$item = $items->get($cleanId);
+				if ($item instanceof EntryItem && !$item->isNull() && !$item->isTrash()) {
+					$liveIds[] = $cleanId;
+				}
+			}
+			if ($liveIds === []) {
+				return 0;
+			}
+			$ids = $liveIds;
 		}
 
 		return $this->inner()->mutate($operation, $ids, $payload);
