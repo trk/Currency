@@ -55,7 +55,7 @@ Manual,Manual,,site/modules/Currency/ProcessCurrency.module.php,e1ba155a9f2e8c3b
 "Change Active Base Currency?","Change Active Base Currency?",,site/modules/Currency/ProcessCurrency.module.php,5cfc0f6ceaba074f816864fda728d78e
 "Promoting {code} to base currency sets its rate to 1.00000000 and recalculates sibling exchange rates.","Promoting {code} to base currency sets its rate to 1.00000000 and recalculates sibling exchange rates.",,site/modules/Currency/ProcessCurrency.module.php,9c8d2a6604f7fd82bcdee8cd99a3dd4f
 "Rate History","Rate History",,site/modules/Currency/ProcessCurrency.module.php,bd686ad2891349fdaf69ed8b98c41656
-"Currency Settings","Currency Settings",,site/modules/Currency/ProcessCurrency.module.php,1a37a8df19022969446b96c30088699a
+Settings,Settings,,site/modules/Currency/ProcessCurrency.module.php,f4f70727dc34561dfde1a3c529b6205c
 Back,Back,,site/modules/Currency/ProcessCurrency.module.php,0557fa923dcee4d0f86b1409f5c2167f
 Save,Save,,site/modules/Currency/ProcessCurrency.module.php,c9cc8cce247e49bae79f15173ce97354
 "Invalid currency record identifier.","Invalid currency record identifier.",,site/modules/Currency/ProcessCurrency.module.php,8ac13906b17d597e1f62c2794d80ca9c
@@ -76,8 +76,8 @@ Base,Base,,site/modules/Currency/src/Provider/CurrenciesDataProvider.php,095a1b4
 "European Central Bank (ECB)","European Central Bank (ECB)",,site/modules/Currency/src/Service/CurrencyConverter.php,9cc6925546e78ed3f838b7eec20bf755
 "Central Bank of Turkey (TCMB)","Central Bank of Turkey (TCMB)",,site/modules/Currency/src/Service/CurrencyConverter.php,4473b3e4fc657ec9b8fbee32d9aae065
 "Manual Rates Only","Manual Rates Only",,site/modules/Currency/src/Service/CurrencyConverter.php,03bd9c771eeebf9412aac187bea3b299
-"Currency Settings","Currency Settings",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,1a37a8df19022969446b96c30088699a
-"Exchange Rate Provider","Exchange Rate Provider",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e73be80b79476691e3128ca8d3490ef6
+Settings,Settings,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f4f70727dc34561dfde1a3c529b6205c
+"Rate Provider","Rate Provider",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b7690596ea8d1d1b853ab863edaa7ea2
 "Active Rate Provider","Active Rate Provider",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,37d879521e5b1e750040435225f4644d
 "Select the default exchange rate feed used by currencies set to Auto.","Select the default exchange rate feed used by currencies set to Auto.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f8b7e66abc91393352d737875fcd67a0
 "European Central Bank (ECB)","European Central Bank (ECB)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,9cc6925546e78ed3f838b7eec20bf755
@@ -91,7 +91,7 @@ Base,Base,,site/modules/Currency/src/Provider/CurrenciesDataProvider.php,095a1b4
 "Banknote Buying","Banknote Buying",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6eed4c6a23cb79ea6e235d4f4058966d
 "Enable Scheduled Rate Synchronization","Enable Scheduled Rate Synchronization",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,ba48f7c029e162665d9aee297e321830
 "Automatically refresh exchange rates in the background on the configured schedule.","Automatically refresh exchange rates in the background on the configured schedule.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d7552a9eee9d72ba6c2d8bc726e94812
-"Sync Interval (Hours)","Sync Interval (Hours)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,ab2623daf9dfa8772e78069e98d54ad7
+"Sync Interval","Sync Interval",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,da773b72147663c5a7952a34879eb44c
 "Minimum number of hours between scheduled exchange rate synchronizations (1–168).","Minimum number of hours between scheduled exchange rate synchronizations (1–168).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e4485b9aecbb2aac8b09e4f042195301
 "Default Rounding Mode","Default Rounding Mode",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,4216327bbf286b1e6e9058e3d8e440ad
 "Rounding rule applied when converting amounts between currencies.","Rounding rule applied when converting amounts between currencies.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f6d4596fe53e38f146e63d6ff25a746e
@@ -100,15 +100,15 @@ Base,Base,,site/modules/Currency/src/Provider/CurrenciesDataProvider.php,095a1b4
 "Half Down","Half Down",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,20ee201c0e94a4c66df745eb115c2a68
 "Ceiling (Toward +Infinity)","Ceiling (Toward +Infinity)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,40b644c0ba1777baaee7a86eb6028f40
 "Floor (Toward -Infinity)","Floor (Toward -Infinity)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8df94ff1fc43075942a4a132fda052a9
-"Display & History","Display & History",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6f08c894c3f13b5b539aaeff148b669b
+Display,Display,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b9987a246a537f4fe86f1f2e3d10dbdb
 "Allow Visitor Display Currency Selection","Allow Visitor Display Currency Selection",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6fa6e548a9d3e2acbdc0902d6f04940f
 "Let site visitors switch their display currency via cookie or session preference.","Let site visitors switch their display currency via cookie or session preference.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e4779cc603bd4eeea1e4fd05238a3360
 "Visitor Currency Cookie Name","Visitor Currency Cookie Name",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,bb190e363db34d3c4e6d20ea31f4bb3b
 "Cookie name used to remember a visitor's selected display currency.","Cookie name used to remember a visitor's selected display currency.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,14bdb645481fd3f454a42cf41aaa39a8
 "Only letters, numbers, underscores, and hyphens are allowed (max 64 chars).","Only letters, numbers, underscores, and hyphens are allowed (max 64 chars).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b15e3e7d99fe74c7b47d40ec25f29987
-"Cookie Lifetime (Days)","Cookie Lifetime (Days)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,7876224c25d9294342e29e56b0e06609
+"Cookie Lifetime","Cookie Lifetime",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,7607373de605f80d63d62dc55b643de0
 "Number of days the visitor currency preference cookie remains valid (1–365).","Number of days the visitor currency preference cookie remains valid (1–365).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8e79ac78969cc84c5b5948516769686f
-"Rate History Retention (Days, 0 = Unlimited)","Rate History Retention (Days, 0 = Unlimited)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d0fdf2ade5b4dd5bfbb19ce0c81316c1
+"History Retention","History Retention",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,818e402b09f2c2a47fd230ffa39f1a37
 "How many days to keep daily rate snapshots before pruning (0 keeps history indefinitely).","How many days to keep daily rate snapshots before pruning (0 keeps history indefinitely).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,b3a2d9f398a72f4a678327c7de6fc719
 "Last Synchronization Timestamp","Last Synchronization Timestamp",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,d6eb86d2f2f6fbce8131766f0f6465b3
 "Last Sync Provider","Last Sync Provider",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,441ec4a100116902b6ffc38ead36cf32
@@ -135,13 +135,12 @@ Auto,Auto,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,06b9281e396d
 Manual,Manual,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e1ba155a9f2e8c3be94020eef32a0301
 ECB,ECB,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,f9fc0fa06bb53a5be7b15ba189cf17ba
 TCMB,TCMB,,site/modules/Currency/src/Storage/CurrencyBlueprints.php,8983549dd7394026f7bd2504807bbd8c
-"Exchange Rate (8dp vs Base)","Exchange Rate (8dp vs Base)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,580e9fc05b2a7b9969345891a687d299
 "Value of 1 Base Currency unit in this currency (e.g., 1.08540000).","Value of 1 Base Currency unit in this currency (e.g., 1.08540000).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,121489a408f4a279d90ed8ab8a15561f
 "Enter a positive decimal rate (e.g., 1.08540000).","Enter a positive decimal rate (e.g., 1.08540000).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,0ae7cd82fc9985fd4dc27812c35205eb
-"Conversion Spread (%)","Conversion Spread (%)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,5aa0ba02b64b1f8437a6c51d5499860b
+"Conversion Spread","Conversion Spread",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,36062a67c6763e0b02b2dcf50ce0b27f
 "Optional percentage markup applied when converting into this currency.","Optional percentage markup applied when converting into this currency.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,6dbbbac85d71eb1227551cd3a7b452c6
 "Enter a non-negative spread percentage up to 1000.00.","Enter a non-negative spread percentage up to 1000.00.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,21d56461b7664772dd942e270c96edb4
-"Rounding Increment (Minor Units)","Rounding Increment (Minor Units)",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,27ded34c2cd1241f1b1b2f93715c8e5b
+"Rounding Increment","Rounding Increment",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,39b8bdf423627b9cf8595d51dd75f5fd
 "Cash rounding step in minor units (e.g., 1 for 0.01, 5 for 0.05 CHF).","Cash rounding step in minor units (e.g., 1 for 0.01, 5 for 0.05 CHF).",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,e1b8232cd2b2b03d124eac6b436cf419
 "Base Currency","Base Currency",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,58d5c14f81669ba2d7b24bd6664f7f87
 "Indicates the active base currency; promote another currency via the header action to change it.","Indicates the active base currency; promote another currency via the header action to change it.",,site/modules/Currency/src/Storage/CurrencyBlueprints.php,64e99697bbd50f86f2bb03c7cd315e42
