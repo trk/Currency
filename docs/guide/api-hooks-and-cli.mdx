@@ -55,7 +55,7 @@ declare(strict_types=1);
 
 namespace ProcessWire;
 
-use Totoglu\Currency\Sync\SyncResult;
+use Totoglu\Currency\Value\SyncResult;
 
 // 1. Flush pricing page caches after a live exchange-rate sync
 $wire->addHookAfter('Currency::afterSync', function (HookEvent $event): void {
@@ -64,7 +64,7 @@ $wire->addHookAfter('Currency::afterSync', function (HookEvent $event): void {
 	$event->wire()->cache->deleteFor('charter-pricing');
 	$event->wire()->log->save(
 		'currency-sync',
-		sprintf('Synced %d rate(s) via %s.', count($result->updatedCodes), $result->provider)
+		sprintf('Synced %d rate(s) via %s.', $result->updatedCount, $result->provider)
 	);
 });
 
@@ -92,7 +92,7 @@ Currency declares pull-discovery for 12 `Entries::*` hooks (`Entries::saveReady`
 | --- | --- | --- |
 | `currency:sync` | `-p`/`--provider`, `-d`/`--date`, `--dry-run`, `--json` | Synchronizes live or historical exchange rates from the configured or specified provider. |
 | `currency:list` | `-a`/`--all`, `--json` | Lists active currencies (or all configured currencies including drafts with `--all`) with spot rates and spreads. |
-| `currency:doctor` | `--json` | Audits PHP extensions (`bcmath`, `intl`, `curl`), blueprints, base currency integrity, and provider readiness. |
+| `currency:doctor` | `--json` | Audits PHP extensions (`bcmath`, `intl`), blueprints, base currency integrity, and provider readiness. |
 | `SyncExchangeRatesTask` | `hourly()` (`schedule/SyncExchangeRatesTask.php`) | Automatically syncs rates when `autoSyncEnabled` is true, `activeProvider !== 'manual'`, and `syncIntervalHours` has elapsed. |
 
 ## Automated Testing, Mocking & Localization
@@ -108,7 +108,7 @@ Currency declares pull-discovery for 12 `Entries::*` hooks (`Entries::saveReady`
 
 ### `currency:sync` Fails With an Extension or SSRF Error
 
-- Confirm `ext-bcmath`, `ext-intl`, and `ext-curl` are enabled via `php vendor/bin/wire currency:doctor --json`.
+- Confirm `ext-bcmath` and `ext-intl` are enabled via `php vendor/bin/wire currency:doctor --json`.
 - Custom `ExchangeRateProviderInterface` endpoints must use public HTTPS URLs (`WireHttpTransport` blocks plain HTTP and private/loopback IPs).
 
 ### Historical Date Lookup Returns a Slightly Earlier Date

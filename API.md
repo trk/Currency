@@ -6,7 +6,7 @@ Technical API reference for `ProcessWire\Currency`, `ProcessWire\ProcessCurrency
 
 `class Currency extends WireData implements Module`
 
-Wired at `$this->wire()->currency` / `wire('currency')` (`autoload => false`, `singular => true`, `version => 103`, installs `ProcessCurrency`). Declares pull-discovery metadata in `getModuleInfo()` for `reactCapabilities` (`['workspace', 'icons', 'commandSearch', 'providers']`), `entriesBlueprints` (`['currency-']`), and `entriesHooks` (12 `Entries::*` hook names) so `Entries` and `React` discover Currency blueprints, hooks, workspace navigation, dashboard widgets, icons, command search, and data providers without eagerly booting `Currency` on unrelated requests.
+Wired at `$this->wire()->currency` / `wire('currency')` (`autoload => false`, `singular => true`, `version => 10`, installs `ProcessCurrency`). Declares pull-discovery metadata in `getModuleInfo()` for `reactCapabilities` (`['workspace', 'icons', 'commandSearch', 'providers']`), `entriesBlueprints` (`['currency-']`), and `entriesHooks` (12 `Entries::*` hook names) so `Entries` and `React` discover Currency blueprints, hooks, workspace navigation, dashboard widgets, icons, command search, and data providers without eagerly booting `Currency` on unrelated requests.
 
 ### Constants
 
@@ -342,7 +342,6 @@ Wired at `$this->wire()->currency` / `wire('currency')` (`autoload => false`, `s
 - `navCounts(): array{baseCode: string, activeCount: int, historyCount: int}`
 - `telemetry(): array<string, mixed>`
 - `buildNavSections(string $activeTab, string $baseUrl, array $telemetry, ?User $user = null): array`
-- `buildNavJsonItems(array $telemetry, ?User $user = null): array`
 - `configureCurrenciesViewport(string $baseUrl, React $react): array<string, mixed>`
 - `configureHistoryViewport(string $baseUrl, React $react): array<string, mixed>`
 
