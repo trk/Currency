@@ -42,6 +42,9 @@ final class CurrencySyncCommand extends Command
 			if (!$currency instanceof Currency) {
 				return $this->failCommand($output, $asJson, 'MODULE_NOT_INSTALLED', 'Currency module is not installed.');
 			}
+			if ((bool) $pw->config->demo) {
+				return $this->failCommand($output, $asJson, 'DEMO_MODE', 'Exchange rate sync is disabled in demo mode.');
+			}
 
 			$rawProvider = $input->getOption('provider');
 			$provider = is_string($rawProvider) && trim($rawProvider) !== '' ? strtolower(trim($rawProvider)) : null;

@@ -158,10 +158,11 @@ final class CurrencyBlueprints
 					'entityEncodeLabel' => 2,
 				],
 				'active_provider' => [
-					'type' => 'segmented',
+					'type' => 'combobox',
 					'label' => __('Active Rate Provider', __FILE__),
 					'description' => __('Select the default exchange rate feed used by currencies set to Auto.', __FILE__),
 					'default' => 'ecb',
+					'clearable' => false,
 					'required' => true,
 					'options' => [
 						'ecb' => __('European Central Bank (ECB)', __FILE__),
@@ -336,6 +337,8 @@ final class CurrencyBlueprints
 					'index' => true,
 					'mono' => true,
 					'options' => IntlCatalog::currencyOptions([], [], ['EUR', 'USD', 'GBP', 'TRY', 'CHF', 'JPY']),
+					'allowCustom' => true,
+					'pattern' => '^[A-Z]{3}$',
 					'clearable' => false,
 					'columnWidth' => 50,
 				],

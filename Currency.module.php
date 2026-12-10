@@ -238,9 +238,10 @@ class Currency extends WireData implements Module
 			}
 
 			$permissions = $this->wire()->permissions;
+			$sanitizer = $this->wire()->sanitizer;
 			$deletedPermissions = false;
 			foreach (CurrencyAccess::allPermissions() as $permName) {
-				$perm = $permissions->get('name=' . $permName);
+				$perm = $permissions->get('name=' . $sanitizer->selectorValue($permName));
 				if ($perm instanceof Permission && $perm->id > 0) {
 					try {
 						$permissions->delete($perm);
@@ -719,7 +720,7 @@ class Currency extends WireData implements Module
 		}
 
 		$isBase = (bool) $item->getUnformatted('is_base');
-		$canAdmin = CurrencyAccess::canAdmin();
+		$canAdmin = !(bool) $this->wire()->config->demo && CurrencyAccess::canAdmin();
 		if ($isBase || !$canAdmin) {
 			return;
 		}

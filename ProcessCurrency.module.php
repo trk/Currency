@@ -179,7 +179,7 @@ class ProcessCurrency extends ProcessReact
 		$entries = Entries::requireInstance($this);
 		$mgr = $this->workspaceManager($entries);
 		$navOptions = $options;
-		if (CurrencyAccess::canManage()) {
+		if (CurrencyAccess::canManage() && !(bool) $this->wire()->config->demo) {
 			$navOptions['add'] = 'edit/';
 			$navOptions['addLabel'] = $this->_('New Currency');
 			$navOptions['addIcon'] = 'plus';
@@ -206,14 +206,15 @@ class ProcessCurrency extends ProcessReact
 			CurrencyBlueprints::register($entries);
 			$base = $this->adminRootUrl();
 			$bp = $entries->registry()->get(CurrencyBlueprints::TYPE_CURRENCIES);
-			$canCreate = $bp instanceof Blueprint && $entries->can($bp, 'create');
+			$isDemo = (bool) $this->wire()->config->demo;
+			$canCreate = !$isDemo && $bp instanceof Blueprint && $entries->can($bp, 'create');
 
 			return $this->renderWorkspaceTab('currencies', [
 				'collectionMeta' => [
 					'title' => $bp instanceof Blueprint ? $bp->title : $this->_('Currencies'),
 					'addLabel' => ($bp instanceof Blueprint && $bp->addLabel !== '') ? $bp->addLabel : $this->_('New Currency'),
 					'addHref' => $canCreate ? $base . 'edit/' : '',
-					'canSync' => CurrencyAccess::canManage(),
+					'canSync' => !$isDemo && CurrencyAccess::canManage(),
 				],
 				'viewport' => $this->workspaceManager($entries)->configureCurrenciesViewport($base, $this->react()),
 			]);
@@ -234,7 +235,7 @@ class ProcessCurrency extends ProcessReact
 					'title' => $bp instanceof Blueprint ? $bp->title : $this->_('Rate History'),
 					'addLabel' => '',
 					'addHref' => '',
-					'canSync' => CurrencyAccess::canManage(),
+					'canSync' => !(bool) $this->wire()->config->demo && CurrencyAccess::canManage(),
 				],
 				'viewport' => $this->workspaceManager($entries)->configureHistoryViewport($base, $this->react()),
 			]);
@@ -256,9 +257,10 @@ class ProcessCurrency extends ProcessReact
 			}
 
 			$item = $entries->single($type);
+			$isDemo = (bool) $this->wire()->config->demo;
 			$isNew = $item->id === '';
 			$isItemLocked = !$isNew && $item->hasStatus(EntryItem::STATUS_LOCKED);
-			$isLockedView = $blueprint->locked || $isItemLocked;
+			$isLockedView = $isDemo || $blueprint->locked || $isItemLocked;
 			$base = $this->adminRootUrl();
 			$input = $this->wire()->input;
 			$isModal = $this->isModalRequest();
@@ -290,8 +292,8 @@ class ProcessCurrency extends ProcessReact
 					'submitActions' => [],
 					'showInHeader' => !$isModal,
 					'canView' => true,
-					'canEdit' => true,
-					'editorTabs' => $this->buildEditorTabsOptions($entries, $item, $blueprint, $isNew, true, $isLockedView, true, false),
+					'canEdit' => !$isDemo,
+					'editorTabs' => $this->buildEditorTabsOptions($entries, $item, $blueprint, $isNew, true, $isLockedView, !$isDemo, false),
 				],
 				persistence: [
 					'beforeSave' => static function (EntryItem $target): void {
@@ -356,9 +358,10 @@ class ProcessCurrency extends ProcessReact
 				$item = $found;
 			}
 
+			$isDemo = (bool) $this->wire()->config->demo;
 			$isNew = !$item instanceof EntryItem;
-			$canEditRecord = $entries->can($blueprint, $isNew ? 'create' : 'edit');
-			$canDeleteRecord = !$isNew && CurrencyAccess::canAdmin() && !(bool) $item->getUnformatted('is_base');
+			$canEditRecord = !$isDemo && $entries->can($blueprint, $isNew ? 'create' : 'edit');
+			$canDeleteRecord = !$isDemo && !$isNew && CurrencyAccess::canAdmin() && !(bool) $item->getUnformatted('is_base');
 
 			if ($isNew && !$canEditRecord) {
 				throw new WirePermissionException($this->_('You do not have permission to create currencies.'));
@@ -739,13 +742,15 @@ class ProcessCurrency extends ProcessReact
 
 			$this->safeHeadline($this->_('Currencies'));
 
+			$isDemo = (bool) $this->wire()->config->demo;
 			return (string) $this->inertiaRender('Currency/Workspace', array_merge([
 				'activeTab' => $activeTab,
+				'demoMode' => $isDemo,
 				'baseUrl' => $base,
 				'editBaseUrl' => $base . 'edit/',
-				'syncUrl' => $base . 'sync/',
-				'convertUrl' => $base . 'convert/',
-				'canManage' => CurrencyAccess::canManage(),
+				'syncUrl' => $isDemo ? '' : $base . 'sync/',
+				'convertUrl' => $isDemo ? '' : $base . 'convert/',
+				'canManage' => !$isDemo && CurrencyAccess::canManage(),
 				'sections' => $sections,
 				'collectionMeta' => null,
 				'telemetry' => $telemetry,

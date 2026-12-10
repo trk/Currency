@@ -117,7 +117,7 @@ final class MoneyFormatter extends Wire
 	): string {
 		$safeMinorCap = $money->minorUnits > 0 ? 999_999_999_999_999 : 9_007_199_254_740_992;
 		if (
-			!class_exists(\NumberFormatter::class)
+			!extension_loaded('intl')
 			|| $money->amountMinor < -$safeMinorCap
 			|| $money->amountMinor > $safeMinorCap
 		) {

@@ -21,7 +21,7 @@ final class SyncExchangeRatesTask extends Task
 	public function handle(): void
 	{
 		$pw = $this->wire();
-		if (!$pw->modules->isInstalled('Currency')) {
+		if ((bool) $pw->config->demo || !$pw->modules->isInstalled('Currency')) {
 			return;
 		}
 		$currency = Currency::instance($pw);

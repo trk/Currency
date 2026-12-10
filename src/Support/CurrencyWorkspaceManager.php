@@ -172,8 +172,9 @@ final class CurrencyWorkspaceManager extends Wire
 		CurrencyBlueprints::register($this->entries);
 		$editBase = rtrim($baseUrl, '/') . '/edit/';
 		$sectionUrl = rtrim($baseUrl, '/') . '/currencies/';
-		$canManage = CurrencyAccess::canManage();
-		$canAdmin = CurrencyAccess::canAdmin();
+		$isDemo = (bool) $this->wire()->config->demo;
+		$canManage = !$isDemo && CurrencyAccess::canManage();
+		$canAdmin = !$isDemo && CurrencyAccess::canAdmin();
 
 		$bulkActions = [];
 		if ($canManage) {
@@ -211,7 +212,7 @@ final class CurrencyWorkspaceManager extends Wire
 			'restoreSessionPrefs' => true,
 			'rowValign' => 'middle',
 			'title' => $this->_('Currencies'),
-			'searchPlaceholder' => $this->_('Search currencies by code or name...'),
+			'searchPlaceholder' => $this->_('Search currencies...'),
 			'showCreateButton' => false,
 			'saveViewEnabled' => false,
 			'exportEnabled' => false,
@@ -242,10 +243,10 @@ final class CurrencyWorkspaceManager extends Wire
 			'restoreSessionPrefs' => true,
 			'rowValign' => 'middle',
 			'title' => $this->_('Rate History'),
-			'searchPlaceholder' => $this->_('Filter by pair (e.g. EUR/USD) or provider...'),
+			'searchPlaceholder' => $this->_('Filter by pair or provider...'),
 			'showCreateButton' => false,
 			'saveViewEnabled' => false,
-			'exportEnabled' => true,
+			'exportEnabled' => !(bool) $this->wire()->config->demo,
 		]);
 
 		return $viewport->toInertiaProp();

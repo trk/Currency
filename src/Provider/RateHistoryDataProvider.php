@@ -140,11 +140,14 @@ final class RateHistoryDataProvider extends Wire implements
 
 	public function exportFormats(): array
 	{
-		return CurrencyAccess::canView() ? $this->inner()->exportFormats() : [];
+		return (!(bool) $this->wire()->config->demo && CurrencyAccess::canView()) ? $this->inner()->exportFormats() : [];
 	}
 
 	public function export(string $format, array $criteria = []): array
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new WirePermissionException('Export operations are disabled in demo mode.');
+		}
 		CurrencyAccess::assertView();
 		if (self::isTrashCriteria($criteria)) {
 			throw new WirePermissionException('Trashed rate history records cannot be exported.');

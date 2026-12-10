@@ -31,6 +31,9 @@ final class WireHttpTransport extends Wire implements HttpTransportInterface
 	 */
 	public function get(string $url, array $headers = [], int $timeoutSeconds = 10): HttpResponse
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new \RuntimeException('Outbound HTTPS requests are disabled in demo mode.');
+		}
 		if (!function_exists('curl_init')) {
 			throw new \RuntimeException('PHP cURL extension (ext-curl) is required for IP-pinned outbound HTTPS requests.');
 		}

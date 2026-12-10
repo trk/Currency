@@ -49,6 +49,9 @@ final class CurrencyRateSyncService extends Wire
 	 */
 	public function setBaseCurrency(string $code, bool $rebaseExistingRates = true): CurrencyDefinition
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new \ProcessWire\WirePermissionException('Write operations are disabled in demo mode.');
+		}
 		$targetCode = Money::normalizeCurrencyCode($code);
 		CurrencyBlueprints::register($this->entries);
 		$sanitizer = $this->wire()->sanitizer;
@@ -109,6 +112,9 @@ final class CurrencyRateSyncService extends Wire
 	 */
 	public function syncRates(?string $providerKey = null, ?string $date = null, bool $dryRun = false): SyncResult
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new \ProcessWire\WirePermissionException('Exchange rate sync is disabled in demo mode.');
+		}
 		CurrencyBlueprints::register($this->entries);
 		$requestedDate = ($date !== null && trim($date) !== '') ? CurrencyDate::normalize($date) : null;
 		if ($requestedDate !== null && $requestedDate > date('Y-m-d')) {

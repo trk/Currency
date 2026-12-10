@@ -118,7 +118,7 @@ final class CurrenciesDataProvider extends Wire implements
 
 	public function isLocked(): bool
 	{
-		return !CurrencyAccess::canManage() || $this->inner()->isLocked();
+		return (bool) $this->wire()->config->demo || !CurrencyAccess::canManage() || $this->inner()->isLocked();
 	}
 
 	public function filterableFields(): array
@@ -138,7 +138,7 @@ final class CurrenciesDataProvider extends Wire implements
 
 	public function inlineEditableFields(): array
 	{
-		if (!CurrencyAccess::canManage()) {
+		if ((bool) $this->wire()->config->demo || !CurrencyAccess::canManage()) {
 			return [];
 		}
 
@@ -155,7 +155,7 @@ final class CurrenciesDataProvider extends Wire implements
 
 	public function bulkEditableFields(): array
 	{
-		if (!CurrencyAccess::canManage()) {
+		if ((bool) $this->wire()->config->demo || !CurrencyAccess::canManage()) {
 			return [];
 		}
 
@@ -167,11 +167,14 @@ final class CurrenciesDataProvider extends Wire implements
 
 	public function exportFormats(): array
 	{
-		return CurrencyAccess::canManage() ? $this->inner()->exportFormats() : [];
+		return (!(bool) $this->wire()->config->demo && CurrencyAccess::canManage()) ? $this->inner()->exportFormats() : [];
 	}
 
 	public function export(string $format, array $criteria = []): array
 	{
+		if ((bool) $this->wire()->config->demo) {
+			throw new WirePermissionException('Export operations are disabled in demo mode.');
+		}
 		CurrencyAccess::assertManage();
 		if (!CurrencyAccess::canAdmin() && self::isTrashCriteria($criteria)) {
 			throw new WirePermissionException('Trash export requires currency-admin permission.');
@@ -196,6 +199,10 @@ final class CurrenciesDataProvider extends Wire implements
 
 	public function supportsQuickEdit(): bool
 	{
+		if ((bool) $this->wire()->config->demo) {
+			return false;
+		}
+
 		return CurrencyAccess::canManage() && $this->inner()->supportsQuickEdit();
 	}
 
@@ -211,7 +218,7 @@ final class CurrenciesDataProvider extends Wire implements
 	 */
 	public function resolveQuickEditForm(string $recordId, array $context = []): ?array
 	{
-		if (!CurrencyAccess::canManage()) {
+		if ((bool) $this->wire()->config->demo || !CurrencyAccess::canManage()) {
 			return null;
 		}
 		if ($recordId === '__new__') {
@@ -431,24 +438,27 @@ final class CurrenciesDataProvider extends Wire implements
 		$entry = $record->raw;
 		$isTrash = self::isTrashedRecord($record);
 		$isBase = $entry instanceof EntryItem && (bool) $entry->getUnformatted('is_base');
-		if (!$isBase && !$isTrash) {
+		if (!$entry instanceof EntryItem && !$isTrash) {
 			return $record;
 		}
 
 		$cells = $record->cells;
-		if ($entry instanceof EntryItem && $isBase) {
+		if ($entry instanceof EntryItem) {
 			$codeVal = strtoupper(trim((string) $entry->getUnformatted('code')));
 			$existingCell = is_array($cells['code'] ?? null) ? $cells['code'] : [];
-			$cells['code'] = array_merge($existingCell, [
+			$codeCell = array_merge($existingCell, [
 				'label' => $codeVal !== '' ? $codeVal : $record->title,
 				'mono' => true,
-				'badges' => [
+			]);
+			if ($isBase) {
+				$codeCell['badges'] = [
 					[
 						'label' => '★ ' . $this->_('Base'),
 						'variant' => 'primary',
 					],
-				],
-			]);
+				];
+			}
+			$cells['code'] = $codeCell;
 		}
 
 		return new ReactRecord(
