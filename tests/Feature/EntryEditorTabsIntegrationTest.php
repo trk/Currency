@@ -205,6 +205,22 @@ test('Currency blueprints configure revisions and sluggable=false uniformly', fu
 		->and($viewport['bulkFieldSchemas'] ?? [])->toBeArray()
 		->and($viewport['bulkFieldSchemas'] ?? [])->not->toHaveKey('code');
 
+	// CurrenciesDataProvider formats `code` cell with crisp ISO codes for both base and non-base rows
+	$queryResult = $currenciesProvider->query(['limit' => 50]);
+	$codeCellsByCode = [];
+	foreach ($queryResult->items as $rec) {
+		$rawCode = $rec->raw instanceof EntryItem ? strtoupper(trim((string) $rec->raw->getUnformatted('code'))) : '';
+		if ($rawCode !== '') {
+			$codeCellsByCode[$rawCode] = $rec->cells['code'] ?? [];
+		}
+	}
+	expect($codeCellsByCode['EUR']['label'] ?? null)->toBe('EUR')
+		->and($codeCellsByCode['EUR']['mono'] ?? null)->toBeTrue()
+		->and($codeCellsByCode['EUR']['badges'][0]['label'] ?? null)->toContain('Base')
+		->and($codeCellsByCode['USD']['label'] ?? null)->toBe('USD')
+		->and($codeCellsByCode['USD']['mono'] ?? null)->toBeTrue()
+		->and($codeCellsByCode['USD']['badges'] ?? [])->toBeEmpty();
+
 	// Registered Currency workspace merges & deduplicates Entries editor scripts/styles with Currency module assets
 	$workspaceDef = $react->workspaces()->get('currency');
 	expect($workspaceDef)->toBeInstanceOf(WorkspaceDefinition::class);

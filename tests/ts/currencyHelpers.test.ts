@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	buildCurrencyEditHref,
 	type CurrencyRow,
+	formatLastSyncDisplay,
 	prepareSetBaseRequest,
 	reconcileConversionPair,
 	resolveDefaultConversionPair,
@@ -152,5 +153,22 @@ describe('Currency workspace helpers', () => {
 				(globalThis as Record<string, unknown>).window = origWindow;
 			}
 		}
+	});
+
+	it('formats last synchronization timestamps cleanly into date and time parts', () => {
+		expect(formatLastSyncDisplay(undefined)).toEqual({ date: '', time: '' });
+		expect(formatLastSyncDisplay('')).toEqual({ date: '', time: '' });
+		expect(formatLastSyncDisplay('2026-12-10 01:30:18')).toEqual({
+			date: '2026-12-10',
+			time: '01:30:18',
+		});
+		expect(formatLastSyncDisplay('2026-12-10T01:30:18Z')).toEqual({
+			date: '2026-12-10',
+			time: '01:30:18',
+		});
+		expect(formatLastSyncDisplay('2026-12-10')).toEqual({
+			date: '2026-12-10',
+			time: '',
+		});
 	});
 });

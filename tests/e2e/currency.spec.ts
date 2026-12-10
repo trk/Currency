@@ -130,6 +130,7 @@ test.describe('Currency Workspace, Calculator, Viewports & Settings', () => {
 		await expect(page.locator('main')).toContainText('EUR', { timeout: 15_000 });
 		await expect(page.locator('main')).toContainText('★ Base');
 		await expect(page.locator('main')).toContainText('CHF');
+		await expect(page.locator('main')).not.toContainText('USD ($) — US Dollar');
 		await expect(page.locator('[data-rw-record-header] [data-currency-add-btn]')).toBeVisible();
 		await expect(page.locator('[data-rw-record-header] [data-currency-add-btn]')).toContainText('New Currency');
 		await expect(page.getByRole('button', { name: 'Save View' })).toHaveCount(0);
