@@ -14,6 +14,7 @@ import { fetchGatewayJson, getCsrfToken, useTranslations } from '@pw/react/hooks
 import {
 	buildCurrencyEditHref,
 	type CurrencyRow,
+	formatLastSyncDisplay,
 	prepareSetBaseRequest,
 	reconcileConversionPair,
 	resolveDefaultConversionPair,
@@ -40,7 +41,6 @@ import {
 	ConfirmDialog,
 	Input,
 	Label,
-	Select,
 	StatCard,
 	Switch,
 	Table,
@@ -50,6 +50,7 @@ import {
 	TableHeader,
 	TableRow,
 } from '@pw/react/ui';
+import { ComboboxFieldControl, SchemaField } from '@pw/react/fields';
 import { DataViewport, type DataViewportProps } from '@pw/react/viewports';
 
 interface CurrencyTelemetry {
@@ -87,6 +88,7 @@ interface CollectionMeta {
 
 interface WorkspaceProps {
 	workspace?: WorkspaceSharedContext;
+	demoMode?: boolean;
 	activeTab: string;
 	baseUrl: string;
 	editBaseUrl: string;
@@ -377,7 +379,7 @@ function CurrencyWorkspace(props: WorkspaceProps) {
 
 				{props.activeTab === 'overview' ? (
 					<div className="flex flex-col gap-6">
-						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+						<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 							<StatCard
 								label={t('workspace.statBaseCurrency')}
 								value={
@@ -404,12 +406,19 @@ function CurrencyWorkspace(props: WorkspaceProps) {
 								}
 								icon="arrows-exchange"
 							/>
-							<StatCard
-								label={t('workspace.statLastSync')}
-								value={tel.lastSyncAt || t('workspace.statLastSyncNever')}
-								caption={t('workspace.statHistoryCaption', { count: tel.historyCount ?? 0 })}
-								icon="clock"
-							/>
+							{(() => {
+								const lastSync = formatLastSyncDisplay(tel.lastSyncAt);
+								const historyCaption = t('workspace.statHistoryCaption', { count: tel.historyCount ?? 0 });
+
+								return (
+									<StatCard
+										label={t('workspace.statLastSync')}
+										value={lastSync.date || t('workspace.statLastSyncNever')}
+										caption={lastSync.time ? `${lastSync.time} · ${historyCaption}` : historyCaption}
+										icon="clock"
+									/>
+								);
+							})()}
 						</div>
 
 						<div className="grid gap-6 xl:grid-cols-3">
@@ -500,23 +509,23 @@ function CurrencyWorkspace(props: WorkspaceProps) {
 										<div className="grid grid-cols-1 items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
 											<div className="flex min-w-0 flex-col gap-1.5">
 												<Label htmlFor="currency-calc-from">{t('workspace.converterFrom')}</Label>
-												<Select
+												<ComboboxFieldControl
 													id="currency-calc-from"
+													name="currency_calc_from"
+													controlType="combobox"
 													value={resolvedFromCode}
 													disabled={selectableCurrencies.length === 0}
-													onChange={(e: ReactTypes.ChangeEvent<HTMLSelectElement>) => {
-														setFromCode(e.target.value);
+													onValueChange={(_name: string, nextVal: unknown) => {
+														setFromCode(String(nextVal ?? ''));
 														if (toCode !== resolvedToCode) {
 															setToCode(resolvedToCode);
 														}
 													}}
-												>
-													{selectableCurrencies.map((c) => (
-														<option key={c.code} value={c.code}>
-															{c.code} ({c.symbol})
-														</option>
-													))}
-												</Select>
+													options={selectableCurrencies.map((c) => ({
+														value: c.code,
+														label: `${c.code} (${c.symbol})`,
+													}))}
+												/>
 											</div>
 
 											<Button
@@ -533,35 +542,38 @@ function CurrencyWorkspace(props: WorkspaceProps) {
 
 											<div className="flex min-w-0 flex-col gap-1.5">
 												<Label htmlFor="currency-calc-to">{t('workspace.converterTo')}</Label>
-												<Select
+												<ComboboxFieldControl
 													id="currency-calc-to"
+													name="currency_calc_to"
+													controlType="combobox"
 													value={resolvedToCode}
 													disabled={selectableCurrencies.length === 0}
-													onChange={(e: ReactTypes.ChangeEvent<HTMLSelectElement>) => {
-														setToCode(e.target.value);
+													onValueChange={(_name: string, nextVal: unknown) => {
+														setToCode(String(nextVal ?? ''));
 														if (fromCode !== resolvedFromCode) {
 															setFromCode(resolvedFromCode);
 														}
 													}}
-												>
-													{selectableCurrencies.map((c) => (
-														<option key={c.code} value={c.code}>
-															{c.code} ({c.symbol})
-														</option>
-													))}
-												</Select>
+													options={selectableCurrencies.map((c) => ({
+														value: c.code,
+														label: `${c.code} (${c.symbol})`,
+													}))}
+												/>
 											</div>
 										</div>
 
 										<div className="flex flex-col gap-1.5">
 											<Label htmlFor="currency-calc-date">{t('workspace.converterDate')}</Label>
-											<Input
-												id="currency-calc-date"
-												type="date"
+											<SchemaField
+												field={{
+													id: 'currency-calc-date',
+													name: 'currency_calc_date',
+													type: 'date',
+													label: '',
+												}}
 												value={histDate}
-												onChange={(e: ReactTypes.ChangeEvent<HTMLInputElement>) =>
-													setHistDate(e.target.value)
-												}
+												suppressInlineSettings={true}
+												onChange={(nextVal: unknown) => setHistDate(String(nextVal ?? ''))}
 											/>
 										</div>
 
@@ -576,7 +588,7 @@ function CurrencyWorkspace(props: WorkspaceProps) {
 											type="submit"
 											size="sm"
 											icon="calculator"
-											disabled={converting || amount.trim() === '' || selectableCurrencies.length === 0}
+											disabled={Boolean(props.demoMode) || !props.convertUrl || converting || amount.trim() === '' || selectableCurrencies.length === 0}
 											aria-busy={converting}
 										>
 											{converting ? t('workspace.converterConverting') : t('workspace.converterSubmit')}

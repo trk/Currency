@@ -113,3 +113,17 @@ export function reconcileConversionPair(
 
 	return { fromCode, toCode };
 }
+
+export function formatLastSyncDisplay(lastSyncAt?: string): { date: string; time: string } {
+	const trimmed = typeof lastSyncAt === 'string' ? lastSyncAt.trim() : '';
+	if (!trimmed) {
+		return { date: '', time: '' };
+	}
+
+	const match = /^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2}(?::\d{2})?)/.exec(trimmed);
+	if (match) {
+		return { date: match[1] ?? trimmed, time: match[2] ?? '' };
+	}
+
+	return { date: trimmed, time: '' };
+}
