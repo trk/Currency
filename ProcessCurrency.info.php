@@ -6,7 +6,7 @@ namespace ProcessWire;
 
 return [
 	'title' => 'Currencies',
-	'version' => 11,
+	'version' => 12,
 	'summary' => 'Admin workspace for managing currencies, exchange rates, ECB/TCMB sync, historical FX snapshots, and settings.',
 	'href' => 'https://github.com/trk/Currency',
 	'author' => 'Iskender TOTOGLU @trk @ukyo',

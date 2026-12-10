@@ -6,7 +6,7 @@ namespace ProcessWire;
 
 return [
 	'title' => 'Currency',
-	'version' => 11,
+	'version' => 12,
 	'summary' => 'Multi-currency money arithmetic, ECB/TCMB exchange rate synchronization, historical FX lookup, and locale-aware formatting.',
 	'href' => 'https://github.com/trk/Currency',
 	'author' => 'Iskender TOTOGLU @trk @ukyo',

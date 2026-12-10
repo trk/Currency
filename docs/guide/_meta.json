@@ -1,7 +1,7 @@
 {
   "slug": "currency",
   "title": "Currency",
-  "version": "1.0.3",
+  "version": "0.1.2",
   "icon": "analytics",
   "qualityGate": "v2",
   "sidebar": [
