@@ -160,5 +160,5 @@ Publish,Publier,,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,
 "Set Draft","Mettre en brouillon",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,5c657df85958ec041cd9de39ecab133b
 "Move to Trash","Mettre à la corbeille",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,7a289ea949902e8fa53efb4b3b4ccea0
 "Move selected records to trash?","Mettre les enregistrements sélectionnés à la corbeille ?",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,bb3d3e97d788b9700e12e7f149580b84
-"Search currencies by code or name...","Rechercher des devises par code ou nom...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,65725b826a3029f24f9bf4f08bdf18f6
-"Filter by pair (e.g. EUR/USD) or provider...","Filtrer par paire (ex. EUR/USD) ou fournisseur...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,af53902441743db2009750aa96742523
+"Search currencies...","Rechercher des devises...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,ab45fb133f2bd52cbd9365f5be13a0ed
+"Filter by pair or provider...","Filtrer par paire ou fournisseur...",,site/modules/Currency/src/Support/CurrencyWorkspaceManager.php,ff3af75d6a8118a1bd49af1b0e722255
